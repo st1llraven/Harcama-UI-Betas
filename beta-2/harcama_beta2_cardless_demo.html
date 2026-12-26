@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harcama Beta 2 v2.1 — Kartsız (Ambient Horizon &amp; Continuous Swiss Ledger)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    #b2-phone {
+      --b-canvas: #10100F;
+      --b-wash: #1B1B19;
+      --b-sheet: #1B1B19;
+      --b-text: #F4F2EC;
+      --b-text2: #A7A49B;
+      --b-text3: #8E8B82;
+      --b-ink: #F4F2EC;
+      --b-ink-fg: #10100F;
+      --b-hairline: rgba(244, 242, 236, 0.10);
+      --b-control: rgba(244, 242, 236, 0.38);
+      --b-focus: #F4F2EC;
+      --b-refline: rgba(142, 139, 130, 0.80);
+      --b-glass-bg: rgba(20, 20, 18, 0.86);
+      --b-glass-opaque: #1B1B19;
+      --b-glass-border: rgba(244, 242, 236, 0.14);
+      --b-scrim: rgba(0, 0, 0, 0.68);
+      --b-pressed: rgba(244, 242, 236, 0.12);
+      --b-hover: rgba(244, 242, 236, 0.07);
+      --b-disabled-bg: #1B1B19;
+      --b-track: rgba(244, 242, 236, 0.22);
+      --b-pos: #47D69F;
+      --b-pos-soft: rgba(71, 214, 159, 0.15);
+      --b-neg: #FB7185;
+      --b-neg-soft: rgba(251, 113, 133, 0.15);
+      --b-caut: #FBBF24;
+      --b-caut-soft: rgba(251, 191, 36, 0.15);
+      --b-ns: #52C4F0;
+      --b-ns-soft: rgba(82, 196, 240, 0.15);
+      --b-rem: #BCA0F5;
+      --b-rem-soft: rgba(188, 160, 245, 0.15);
+
+      background: var(--b-canvas);
+      color: var(--b-text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Plus Jakarta Sans", "Inter", "Segoe UI", sans-serif;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.44);
+      transition: background-color 200ms cubic-bezier(0.2, 0, 0, 1), color 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    #b2-phone[data-theme="light"] {
+      --b-canvas: #FAF8F4;
+      --b-wash: #F0EDE5;
+      --b-sheet: #FFFFFF;
+      --b-text: #161614;
+      --b-text2: #53514B;
+      --b-text3: #67645C;
+      --b-ink: #161614;
+      --b-ink-fg: #FAF8F4;
+      --b-hairline: rgba(22, 22, 20, 0.10);
+      --b-control: rgba(22, 22, 20, 0.48);
+      --b-focus: #161614;
+      --b-refline: rgba(103, 100, 92, 0.80);
+      --b-glass-bg: rgba(250, 248, 244, 0.88);
+      --b-glass-opaque: #FAF8F4;
+      --b-glass-border: rgba(22, 22, 20, 0.12);
+      --b-scrim: rgba(22, 22, 20, 0.38);
+      --b-pressed: rgba(22, 22, 20, 0.10);
+      --b-hover: rgba(22, 22, 20, 0.05);
+      --b-disabled-bg: #F0EDE5;
+      --b-track: rgba(22, 22, 20, 0.22);
+      --b-pos: #0B694B;
+      --b-pos-soft: rgba(11, 105, 75, 0.10);
+      --b-neg: #BE1E36;
+      --b-neg-soft: rgba(190, 30, 54, 0.10);
+      --b-caut: #994805;
+      --b-caut-soft: rgba(153, 72, 5, 0.10);
+      --b-ns: #0B6285;
+      --b-ns-soft: rgba(11, 98, 133, 0.10);
+      --b-rem: #6832B5;
+      --b-rem-soft: rgba(104, 50, 181, 0.10);
+
+      border-color: rgba(22, 22, 20, 0.12);
+      box-shadow: 0 24px 60px rgba(22, 22, 20, 0.14);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--b-focus, #161614);
+      outline-offset: 2px;
+    }
+
+    #b2-phone button:focus-visible,
+    #b2-phone input:focus-visible,
+    #b2-phone select:focus-visible,
+    #b2-phone [tabindex]:focus-visible {
+      outline: 2px solid var(--b-focus);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .rule-top { border-top: 1px solid var(--b-hairline); }
+    .rule-bot { border-bottom: 1px solid var(--b-hairline); }
+    .inset-rule { height: 1px; margin-left: 20px; background: var(--b-hairline); }
+
+    .wash-band {
+      background: var(--b-wash);
+      border-top: 1px solid var(--b-hairline);
+      border-bottom: 1px solid var(--b-hairline);
+      border-radius: 0px;
+    }
+
+    .overline {
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      color: var(--b-text3);
+      user-select: none;
+    }
+
+    .glass-chrome {
+      background: var(--b-glass-bg);
+      border: 1px solid var(--b-glass-border);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+    #b2-phone[data-theme="light"] .glass-chrome {
+      box-shadow: 0 8px 24px rgba(22, 22, 20, 0.10);
+    }
+
+    .hdr-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--b-text2);
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .hdr-btn:hover { background: var(--b-hover); color: var(--b-text); }
+    .hdr-btn:active { background: var(--b-pressed); }
+
+    .ledger-row {
+      width: 100%;
+      min-height: 52px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      background: transparent;
+      cursor: pointer;
+      transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .ledger-row.static-row { cursor: default; }
+    .ledger-row:not(.static-row):hover { background: var(--b-hover); }
+    .ledger-row:not(.static-row):active { background: var(--b-pressed); }
+
+    .chip-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--b-control);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 700;
+      color: var(--b-text);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .chip-btn:hover { background: var(--b-hover); }
+    .chip-btn:active { background: var(--b-pressed); }
+    .chip-btn:disabled {
+      background: var(--b-disabled-bg);
+      color: var(--b-text3);
+      border-color: var(--b-hairline);
+      cursor: not-allowed;
+    }
+
+    .ink-btn {
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--b-ink);
+      color: var(--b-ink-fg);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), background-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .ink-btn:active:not(:disabled) { transform: scale(0.97); }
+    .ink-btn:disabled {
+      background: var(--b-disabled-bg);
+      color: var(--b-text3);
+      border: 1px solid var(--b-control);
+      cursor: not-allowed;
+    }
+
+    .rail-tab {
+      min-height: 44px;
+      padding: 0 2px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      background: transparent;
+      border-bottom: 2px solid transparent;
+      transition: color 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .rail-tab:hover { color: var(--b-text); }
+
+    .mode-tab {
+      min-height: 44px;
+      padding: 0 4px;
+      font-size: 12px;
+      line-height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: transparent;
+      border-bottom: 2px solid transparent;
+      transition: color 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .tab-item {
+      flex: 1;
+      height: 48px;
+      border-radius: 999px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 12px;
+      line-height: 16px;
+      cursor: pointer;
+      background: transparent;
+      transition: color 140ms cubic-bezier(0.2, 0, 0, 1), background-color 140ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .tab-item:hover { background: var(--b-hover); }
+
+    .fab-ink {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      background: var(--b-ink);
+      color: var(--b-ink-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 140ms cubic-bezier(0.2, 0, 0, 1);
+      user-select: none;
+    }
+    .fab-ink:active { transform: scale(0.94); }
+
+    .numpad-key {
+      height: 48px;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--b-text);
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1), transform 100ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .numpad-key:hover { background: var(--b-hover); }
+    .numpad-key:active { background: var(--b-pressed); transform: scale(0.95); }
+
+    .sheet-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--b-scrim);
+      display: flex;
+      align-items: flex-end;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .sheet-bg.open { opacity: 1; pointer-events: auto; }
+    .sheet-body {
+      width: 100%;
+      max-height: 92%;
+      overflow-y: auto;
+      background: var(--b-sheet);
+      border-top: 1px solid var(--b-control);
+      border-radius: 28px 28px 0 0;
+      padding: 12px 20px 24px;
+      transform: translateY(24px);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sheet-bg.open .sheet-body { transform: translateY(0); }
+
+    .toast {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 88px;
+      z-index: 35;
+      border-radius: 999px;
+      padding: 6px 8px 6px 16px;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .toast.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+
+    .fab-pop {
+      position: absolute;
+      right: 16px;
+      bottom: 88px;
+      z-index: 38;
+      width: 204px;
+      border-radius: 20px;
+      padding: 6px;
+      transform-origin: bottom right;
+      transform: scale(0.94) translateY(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .fab-pop.open { transform: scale(1) translateY(0); opacity: 1; pointer-events: auto; }
+    .fab-menu-item {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--b-text);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .fab-menu-item:hover { background: var(--b-hover); }
+    .fab-menu-item:active { background: var(--b-pressed); }
+
+    .horizon-scrub { touch-action: none; cursor: ew-resize; }
+    .press-row {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      cursor: pointer;
+      transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .press-row:hover { background: var(--b-hover); }
+    .press-row:active { background: var(--b-pressed); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div class="w-full max-w-[920px] mx-auto px-4 py-6 flex flex-col items-center gap-4">
+
+    <!-- External Preview Controls -->
+    <div class="w-full max-w-[392px] flex flex-wrap items-center justify-between gap-2">
+      <div class="text-xs font-bold tracking-tight text-[var(--foreground)]">Beta 2 v2.1 · Kartsız</div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-full p-1 border border-[var(--border)] text-[11px] font-semibold">
+          <button id="b2-dark" onclick="setB2Theme('dark')" class="px-2.5 py-1 rounded-full transition cursor-pointer">Kömür</button>
+          <button id="b2-light" onclick="setB2Theme('light')" class="px-2.5 py-1 rounded-full transition cursor-pointer">Kağıt</button>
+        </div>
+        <button id="b2-zero" onclick="toggleZero()" class="px-2.5 py-1.5 rounded-full border border-[var(--border)] text-[11px] font-semibold transition cursor-pointer">0₺ Gün</button>
+        <button id="b2-onb" onclick="toggleOnboarding()" class="px-2.5 py-1.5 rounded-full border border-[var(--border)] text-[11px] font-semibold transition cursor-pointer">İlk Kurulum</button>
+        <button id="b2-priv" onclick="togglePriv()" class="px-2.5 py-1.5 rounded-full border border-[var(--border)] text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer" aria-label="Gizlilik modu"></button>
+      </div>
+    </div>
+
+    <!-- Phone Viewport (Zero Card Boxes Inside) -->
+    <div id="b2-phone" data-theme="light" class="w-full max-w-[392px] h-[820px] rounded-[46px] relative overflow-hidden flex flex-col">
+
+      <!-- Status Bar -->
+      <div class="px-6 pt-3 pb-1 flex items-center justify-between shrink-0 z-20" style="font-size: 12px; font-weight: 600;">
+        <span class="tabular">09:41</span>
+        <div class="w-[104px] h-[28px] rounded-full bg-black/90 mx-auto"></div>
+        <div class="flex items-center gap-2" style="color: var(--b-text2);">
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true"><rect x="1" y="7" width="2" height="4" rx="1"/><rect x="5" y="5" width="2" height="6" rx="1"/><rect x="9" y="3" width="2" height="8" rx="1"/><rect x="13" y="1" width="2" height="10" rx="1"/></svg>
+          <svg width="20" height="12" viewBox="0 0 22 12" fill="none" aria-hidden="true"><rect x="1" y="2" width="16" height="8" rx="2" stroke="currentColor" stroke-width="1.2"/><rect x="3" y="4" width="12" height="4" rx="1" fill="currentColor"/><rect x="19" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg>
+        </div>
+      </div>
+
+      <!-- Frameless TopBar -->
+      <header id="b2-header" class="px-5 h-[48px] flex items-center justify-between shrink-0 z-10"></header>
+
+      <!-- Continuous Full-Bleed Canvas Scroll -->
+      <main id="b2-scroll" class="flex-1 overflow-y-auto no-scrollbar pb-28 z-10"></main>
+
+      <!-- Undo Toast -->
+      <div id="b2-toast" class="toast glass-chrome" role="status" aria-live="polite">
+        <span id="b2-toast-msg" class="text-xs font-semibold truncate">Kaydedildi</span>
+        <button onclick="undoB2()" class="chip-btn" style="min-height:36px;padding:0 12px;border-radius:999px;">Geri Al</button>
+      </div>
+
+      <!-- Long-Press FAB Quick Menu -->
+      <div id="b2-fab-pop" class="fab-pop glass-chrome" role="menu" aria-label="Hızlı işlemler">
+        <button onclick="fabDo('nospend')" class="fab-menu-item" role="menuitem"><span style="color:var(--b-ns);width:18px;text-align:center;">◆</span> Harcamadım</button>
+        <button onclick="fabDo('income')" class="fab-menu-item" role="menuitem"><span style="color:var(--b-pos);width:18px;text-align:center;">↑</span> Gelir</button>
+        <button onclick="fabDo('paycard')" class="fab-menu-item" role="menuitem"><span style="width:18px;text-align:center;">−</span> Kart Öde</button>
+        <button onclick="fabDo('transfer')" class="fab-menu-item" role="menuitem"><span style="width:18px;text-align:center;">⇄</span> Transfer</button>
+      </div>
+
+      <!-- Floating Glass Tab Bar (56px, 48px tabs) + 56x56 FAB -->
+      <div id="b2-bottom-chrome" class="absolute left-0 right-0 bottom-5 px-4 flex items-center gap-3 z-30">
+        <nav class="flex-1 h-[56px] rounded-full glass-chrome px-2 flex items-center gap-1" aria-label="Alt navigasyon">
+          <button id="b2-t-today" class="tab-item" onclick="setB2Tab('today')"></button>
+          <button id="b2-t-flow" class="tab-item" onclick="setB2Tab('flow')"></button>
+          <button id="b2-t-wallet" class="tab-item" onclick="setB2Tab('wallet')"></button>
+        </nav>
+        <button id="b2-fab" class="fab-ink" aria-label="Hızlı işlem ekle" title="Tıkla: Ekle · Uzun bas / sağ tık: Kısayollar"></button>
+      </div>
+
+      <!-- Home Indicator -->
+      <div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-[112px] h-[4px] rounded-full z-20 pointer-events-none" style="background: var(--b-control);"></div>
+
+      <!-- Sheets -->
+      <div id="b2-numpad" class="sheet-bg" role="dialog" aria-modal="true" aria-label="Hızlı kayıt" onclick="if(event.target===this) closeB2Sheet('b2-numpad')">
+        <div class="sheet-body" id="b2-numpad-body"></div>
+      </div>
+      <div id="b2-sheet" class="sheet-bg" role="dialog" aria-modal="true" aria-label="Detay paneli" onclick="if(event.target===this) closeB2Sheet('b2-sheet')">
+        <div class="sheet-body" id="b2-sheet-body"></div>
+      </div>
+    </div>
+
+    <div class="w-full max-w-[392px] text-center text-[11px] text-[var(--muted-foreground)]">
+      WCAG 2.2 AA doğrulamalı · Horizon sürüklenebilir veya tek tıkla sabitlenir · <code class="px-1">+</code> uzun bas: kısayollar
+    </div>
+  </div>
+
+<script>
+const IC = {
+  plus: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  x: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+  eye: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 5c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"/><path d="M1 1l22 22"/></svg>',
+  sliders: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
+  history: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>',
+  search: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>',
+  chevL: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  chevR: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>',
+  chevD: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>',
+  bs: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M16 9l-5 6M11 9l5 6"/></svg>',
+  utensils: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M18 3v18M18 3c-2 2-3 5-3 9h3"/></svg>',
+  bag: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
+  bus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M7 17v2M17 17v2M8 14h1M15 14h1"/></svg>',
+  receipt: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+  bell: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+  repeat: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
+  heart: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5-7 9-7 9z"/></svg>',
+  tag: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12l-8 8-8-8V4h8l8 8z"/><circle cx="8.5" cy="8.5" r="1"/></svg>',
+  alert: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2L12 3z"/><path d="M12 9v5M12 17h0"/></svg>',
+  wallet: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M16 12h2"/></svg>',
+  card: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>'
+};
+
+const ic = (k, s = 18) => (IC[k] || '').replace(/width="\d+"/, `width="${s}"`).replace(/height="\d+"/, `height="${s}"`);
+const catIcon = (cat) => {
+  if (cat === 'Yemek') return ic('utensils', 16);
+  if (cat === 'Market' || cat === 'Alışveriş') return ic('bag', 16);
+  if (cat === 'Ulaşım') return ic('bus', 16);
+  if (cat === 'Faturalar') return ic('receipt', 16);
+  if (cat === 'Sağlık') return ic('heart', 16);
+  return ic('tag', 16);
+};
+
+const escHtml = (s) => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+
+const DAYS_LEFT = 14;
+const TODAY = 26;
+const TODAY_MONTH_IDX = 11;
+const MINUS = '\u2212';
+const MONTHS = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const DAYS_S = ['Pt','Sa','Ça','Pe','Cu','Ct','Pz'];
+const CATS = ['Yemek','Market','Ulaşım','Alışveriş','Faturalar','Eğlence','Sağlık','Diğer'];
+
+const s14Init = [
+  { d: 13, val: 940,  ns: false }, { d: 14, val: 0,    ns: true  },
+  { d: 15, val: 1080, ns: false }, { d: 16, val: 1520, ns: false },
+  { d: 17, val: 720,  ns: false }, { d: 18, val: 0,    ns: true  },
+  { d: 19, val: 1180, ns: false }, { d: 20, val: 1460, ns: false },
+  { d: 21, val: 310,  ns: false }, { d: 22, val: 0,    ns: true  },
+  { d: 23, val: 495,  ns: false }, { d: 24, val: 610,  ns: false },
+  { d: 25, val: 0,    ns: true  }, { d: 26, val: 380,  ns: false }
+];
+const sMonthInit = Array.from({ length: 26 }, (_, i) => {
+  const d = i + 1;
+  const hit = s14Init.find(x => x.d === d);
+  if (hit) return { ...hit };
+  const p = [780, 0, 1020, 1490, 510, 640, 0, 895, 1380, 420, 0, 560];
+  const val = p[i % p.length];
+  return { d, val, ns: val === 0 };
+});
+
+let st = {
+  theme: 'light',
+  priv: false,
+  zero: false,
+  onboarding: false,
+  onbStep: 1,
+  tab: 'today',
+  monthIdx: TODAY_MONTH_IDX,
+  formulaOpen: false,
+  chartMode: 'pace', // 'pace' | 'daily'
+  chartRange: '14d', // '14d' | 'month'
+  scrubDay: null,
+  pinnedDay: null,
+  allCats: false,
+  // Akış
+  searchOpen: false,
+  q: '',
+  flowView: 'moves', // 'moves' | 'recurring' | 'balance'
+  calOpen: false,
+  selDay: 26,
+  recKind: 'subs',
+  showPaused: false,
+  // Cüzdan
+  heroMode: 'liquid', // 'liquid' | 'net'
+  walletTab: 'accounts', // 'accounts' | 'savings'
+  acctDetailId: null,
+  savingsSource: 'c1', // 'c1' | 'c3' | 'ext'
+  // Budget & Anchor settings
+  fixedReserve: 6420,
+  lowBalanceThreshold: 4000,
+  salaryDay: 10,
+  drift: 120,
+  // Accounts
+  cards: [
+    { id: 'c1', kind: 'debit',  name: 'Ziraat Banka', short: 'Ziraat', balance: 21350 },
+    { id: 'c2', kind: 'credit', name: 'Garanti Bonus', short: 'Bonus', limit: 50000, debt: 7900, avail: 42100, cut: 5, due: 15, limitMode: 'Oto',
+      installments: [
+        { id: 'ins1', title: 'Dizüstü Bilgisayar', cur: 5, tot: 12, monthly: 1250 },
+        { id: 'ins2', title: 'Spor Ayakkabı', cur: 2, tot: 4, monthly: 650 }
+      ]
+    },
+    { id: 'c3', kind: 'cash',   name: 'Nakit', short: 'Nakit', balance: 3500 }
+  ],
+  creditPayments: [
+    { id: 'cp1', day: '15 Ara', from: 'Ziraat', card: 'Bonus', amount: 4200 },
+    { id: 'cp2', day: '15 Kas', from: 'Ziraat', card: 'Bonus', amount: 3850 }
+  ],
+  todayItems: [
+    { id: 't1', title: 'Öğle Yemeği', cat: 'Yemek', amount: 240, cardId: 'c1', card: 'Ziraat', time: '13:15' },
+    { id: 't2', title: 'Migros Mini', cat: 'Market', amount: 140, cardId: 'c2', card: 'Bonus', time: '17:40' }
+  ],
+  markedNS: false,
+  dueSub: { name: 'Spotify Duo', amount: 99, card: 'Bonus', done: false },
+  remItem: { title: 'Su & ilaç', time: '21:00', done: false },
+  s14: JSON.parse(JSON.stringify(s14Init)),
+  sMonth: JSON.parse(JSON.stringify(sMonthInit)),
+  cats: [
+    { name: 'Market', amount: 4100, mom: -8, count: 11 },
+    { name: 'Yemek', amount: 2950, mom: 12, count: 14 },
+    { name: 'Faturalar', amount: 2400, mom: 0, count: 4 },
+    { name: 'Ulaşım', amount: 1170, mom: -15, count: 9 },
+    { name: 'Alışveriş', amount: 520, mom: 6, count: 3 },
+    { name: 'Eğlence', amount: 280, mom: -22, count: 2 }
+  ],
+  past: [
+    { id: 'p2', day: 24, title: 'CarrefourSA', cat: 'Market', amount: 460, cardId: 'c1', card: 'Ziraat', time: '19:05' },
+    { id: 'p3', day: 24, title: 'Kahve', cat: 'Yemek', amount: 150, cardId: 'c3', card: 'Nakit', time: '14:20' },
+    { id: 'p4', day: 23, title: 'İstanbulkart', cat: 'Ulaşım', amount: 235, cardId: 'c1', card: 'Ziraat', time: '08:50' },
+    { id: 'p5', day: 23, title: 'Akşam Yemeği', cat: 'Yemek', amount: 260, cardId: 'c2', card: 'Bonus', time: '20:10' },
+    { id: 'p6', day: 21, title: 'Eczane', cat: 'Sağlık', amount: 310, cardId: 'c2', card: 'Bonus', time: '16:30' }
+  ],
+  subs: [
+    { id: 's1', name: 'Spor Salonu', day: 28, amount: 1106, active: true, charged: false, dur: '4/12' },
+    { id: 's2', name: 'iCloud+', day: 22, amount: 65, active: true, charged: true, dur: 'Süresiz' },
+    { id: 's3', name: 'Spotify Duo', day: 26, amount: 99, active: true, charged: false, dur: 'Süresiz' },
+    { id: 's4', name: 'Netflix', day: 18, amount: 299, active: false, charged: false, dur: 'Durduruldu' }
+  ],
+  incomes: [
+    { id: 'i1', name: 'Burs / Gelir', day: 31, amount: 8500, confirmed: false, dur: 'Süresiz' },
+    { id: 'i2', name: 'Freelance', day: 15, amount: 12000, confirmed: true, dur: '2/6' }
+  ],
+  logs: [
+    { day: 26, total: 24850, debt: 7900 },
+    { day: 22, total: 25910, debt: 7250 },
+    { day: 15, total: 31420, debt: 6400 }
+  ],
+  piggy: 18500,
+  goals: [
+    { id: 'g1', name: 'Yeni Bilgisayar', saved: 30000, target: 44000, eta: 'Eki 2027' },
+    { id: 'g2', name: 'Acil Durum Fonu', saved: 16200, target: 30000, eta: 'Ağu 2027' }
+  ],
+  history: []
+};
+
+const TPLS = [
+  { label: 'Kahve 145 ₺', amount: '145', cat: 'Yemek', cardId: 'c3', note: 'Kahve' },
+  { label: 'Market 380 ₺', amount: '380', cat: 'Market', cardId: 'c2', note: 'Market' },
+  { label: 'Ulaşım 65 ₺', amount: '65', cat: 'Ulaşım', cardId: 'c1', note: 'Ulaşım' }
+];
+
+let np = { mode: 'expense', raw: '', cardId: 'c1', toCardId: 'c2', ext: false, deductPast: false, cat: 'Yemek', day: 26, note: '', incName: '', incRec: false, incMo: '12', panel: null };
+let toastT = null, fabPopOpen = false, holdT = null, didHold = false, reconTab = 'budget';
+
+const liquid = () => st.cards.filter(c => c.kind !== 'credit').reduce((s, c) => s + c.balance, 0);
+const debt = () => st.cards.filter(c => c.kind === 'credit').reduce((s, c) => s + c.debt, 0);
+const avail = () => st.cards.filter(c => c.kind === 'credit').reduce((s, c) => s + c.avail, 0);
+const savings = () => st.piggy + st.goals.reduce((s, g) => s + g.saved, 0);
+const netW = () => liquid() + savings() - debt();
+const freePool = () => Math.max(0, liquid() - st.fixedReserve);
+const dailyLimit = () => Math.max(0, Math.floor(freePool() / DAYS_LEFT));
+const spentToday = () => st.zero ? 0 : st.todayItems.reduce((s, e) => s + e.amount, 0);
+const remToday = () => dailyLimit() - spentToday();
+
+function fmt(n, { signed = false } = {}) {
+  if (st.priv) return '•••• ₺';
+  const hasDec = Math.abs(n % 1) > 0.001;
+  const body = hasDec
+    ? Math.abs(n).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    : Math.round(Math.abs(n)).toLocaleString('tr-TR');
+  return `${n < 0 ? MINUS : (signed && n > 0 ? '+' : '')}${body} ₺`;
+}
+function fmtHeroParts(n) {
+  if (st.priv) return { intPart: '••••', decPart: '', unit: '₺' };
+  const sign = n < 0 ? MINUS : '';
+  const abs = Math.abs(n);
+  const hasDec = Math.abs(abs % 1) > 0.001;
+  const intStr = Math.floor(abs).toLocaleString('tr-TR');
+  const decStr = hasDec ? ',' + abs.toFixed(2).split('.')[1] : '';
+  return { intPart: `${sign}${intStr}`, decPart: decStr, unit: '₺' };
+}
+function fmtP(n) { return st.priv ? '••••' : Math.round(Math.abs(n)).toLocaleString('tr-TR'); }
+function fmtPct(p) { return st.priv ? '%••' : `%${Math.round(p)}`; }
+function fmtRaw(r) {
+  if (!r) return '0';
+  const [i, d] = r.split(',');
+  const g = (i || '0').replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return d !== undefined ? `${g},${d}` : g;
+}
+function toRaw(num) {
+  const rounded = Math.round(Math.max(0, num) * 100) / 100;
+  return String(rounded).replace('.', ',');
+}
+const parseR = r => r ? (parseFloat(r.replace(',', '.')) || 0) : 0;
+
+function renderHeroNumber(n, basePx, color) {
+  const p = fmtHeroParts(n);
+  const len = (p.intPart + p.decPart + ' ₺').length;
+  const size = len >= 13 ? 32 : len >= 10 ? Math.min(basePx, 38) : basePx;
+  const subSize = Math.round(size * 0.55);
+  return `<div class="tabular font-extrabold flex items-baseline" style="font-size:${size}px;line-height:${size + 4}px;letter-spacing:-1.4px;color:${color};"><span>${p.intPart}</span>${p.decPart ? `<span style="font-size:${subSize}px;font-weight:700;color:var(--b-text2);">${p.decPart}</span>` : ''}<span style="font-size:${subSize}px;font-weight:700;margin-left:4px;color:var(--b-text2);">${p.unit}</span></div>`;
+}
+
+function pushHist(label) {
+  const snap = JSON.stringify({
+    cards: st.cards,
+    creditPayments: st.creditPayments,
+    todayItems: st.todayItems,
+    markedNS: st.markedNS,
+    dueSub: st.dueSub,
+    remItem: st.remItem,
+    s14: st.s14,
+    sMonth: st.sMonth,
+    cats: st.cats,
+    subs: st.subs,
+    incomes: st.incomes,
+    piggy: st.piggy,
+    goals: st.goals,
+    past: st.past,
+    logs: st.logs,
+    fixedReserve: st.fixedReserve,
+    lowBalanceThreshold: st.lowBalanceThreshold,
+    salaryDay: st.salaryDay,
+    drift: st.drift
+  });
+  st.history.unshift({ label, snap });
+  if (st.history.length > 25) st.history.pop();
+}
+function undoB2() {
+  if (!st.history.length) return;
+  Object.assign(st, JSON.parse(st.history.shift().snap));
+  document.getElementById('b2-toast').classList.remove('open');
+  render();
+}
+function toast(msg) {
+  document.getElementById('b2-toast-msg').textContent = msg;
+  const el = document.getElementById('b2-toast');
+  el.classList.add('open');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove('open'), 4000);
+}
+
+function setB2Theme(m) {
+  st.theme = m;
+  document.getElementById('b2-phone').setAttribute('data-theme', m);
+  const dk = document.getElementById('b2-dark'), lt = document.getElementById('b2-light');
+  if (m === 'dark') {
+    dk.className = 'px-2.5 py-1 rounded-full transition cursor-pointer bg-[var(--foreground)] text-[var(--background)]';
+    lt.className = 'px-2.5 py-1 rounded-full transition cursor-pointer text-[var(--muted-foreground)]';
+  } else {
+    lt.className = 'px-2.5 py-1 rounded-full transition cursor-pointer bg-[var(--foreground)] text-[var(--background)]';
+    dk.className = 'px-2.5 py-1 rounded-full transition cursor-pointer text-[var(--muted-foreground)]';
+  }
+  render();
+}
+function toggleZero() {
+  st.zero = !st.zero;
+  document.getElementById('b2-zero').className = st.zero
+    ? 'px-2.5 py-1.5 rounded-full border border-transparent text-[11px] font-semibold transition cursor-pointer bg-[var(--foreground)] text-[var(--background)]'
+    : 'px-2.5 py-1.5 rounded-full border border-[var(--border)] text-[11px] font-semibold transition cursor-pointer';
+  render();
+}
+function toggleOnboarding() {
+  st.onboarding = !st.onboarding;
+  st.onbStep = 1;
+  document.getElementById('b2-onb').className = st.onboarding
+    ? 'px-2.5 py-1.5 rounded-full border border-transparent text-[11px] font-semibold transition cursor-pointer bg-[var(--foreground)] text-[var(--background)]'
+    : 'px-2.5 py-1.5 rounded-full border border-[var(--border)] text-[11px] font-semibold transition cursor-pointer';
+  closeFabPop();
+  render();
+}
+function togglePriv() {
+  st.priv = !st.priv;
+  const btn = document.getElementById('b2-priv');
+  btn.innerHTML = `${ic(st.priv ? 'eyeOff' : 'eye', 14)}<span>${st.priv ? 'Gizli' : 'Görünür'}</span>`;
+  btn.className = st.priv
+    ? 'px-2.5 py-1.5 rounded-full border border-transparent text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer bg-[var(--foreground)] text-[var(--background)]'
+    : 'px-2.5 py-1.5 rounded-full border border-[var(--border)] text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer';
+  render();
+}
+function setB2Tab(t) {
+  closeFabPop();
+  st.tab = t;
+  st.onboarding = false;
+  document.getElementById('b2-onb').className = 'px-2.5 py-1.5 rounded-full border border-[var(--border)] text-[11px] font-semibold transition cursor-pointer';
+  st.searchOpen = false;
+  st.scrubDay = null;
+  st.pinnedDay = null;
+  st.acctDetailId = null;
+  document.getElementById('b2-scroll').scrollTop = 0;
+  render();
+}
+function toggleFabPop() { fabPopOpen = !fabPopOpen; document.getElementById('b2-fab-pop').classList.toggle('open', fabPopOpen); }
+function closeFabPop() { fabPopOpen = false; document.getElementById('b2-fab-pop').classList.remove('open'); }
+
+function fabDo(k) {
+  closeFabPop();
+  if (k === 'nospend') {
+    if (spentToday() > 0) {
+      openB2Sheet(`
+        <div class="flex items-center justify-between mb-4">
+          <div class="font-extrabold" style="font-size:20px;line-height:26px;">Harcamadım İşaretlenemedi</div>
+          <button class="hdr-btn" onclick="closeB2Sheet('b2-sheet')" aria-label="Kapat">${ic('x', 18)}</button>
+        </div>
+        <p class="text-sm mb-5" style="color:var(--b-text2);">Bugün <span class="tabular font-bold" style="color:var(--b-text);">${fmt(spentToday())}</span> harcama kaydı bulunuyor. Harcamasız gün yalnızca 0 ₺ harcama varken işaretlenebilir.</p>
+        <div class="flex gap-2">
+          <button class="chip-btn flex-1" onclick="closeB2Sheet('b2-sheet');setB2Tab('today');">Bugünü İncele</button>
+          <button class="ink-btn flex-1" onclick="closeB2Sheet('b2-sheet');">Kapat</button>
+        </div>`);
+      return;
+    }
+    if (dailyLimit() === 0) {
+      toast('Günlük limit tükendi');
+      return;
+    }
+    pushHist('Harcamadım');
+    st.zero = true;
+    st.markedNS = true;
+    document.getElementById('b2-zero').className = 'px-2.5 py-1.5 rounded-full border border-transparent text-[11px] font-semibold transition cursor-pointer bg-[var(--foreground)] text-[var(--background)]';
+    toast('◆ Harcamadım işaretlendi');
+    render();
+  } else if (k === 'income') openNP('income');
+  else if (k === 'paycard') openNP('paycard', 'c2');
+  else openNP('transfer', 'c1');
+}
+
+function renderChrome() {
+  const bottom = document.getElementById('b2-bottom-chrome');
+  bottom.style.display = st.onboarding ? 'none' : 'flex';
+
+  [{ id: 'b2-t-today', k: 'today', l: 'Bugün' }, { id: 'b2-t-flow', k: 'flow', l: 'Akış' }, { id: 'b2-t-wallet', k: 'wallet', l: 'Cüzdan' }].forEach(t => {
+    const el = document.getElementById(t.id), act = st.tab === t.k;
+    el.style.color = act ? 'var(--b-text)' : 'var(--b-text3)';
+    el.style.fontWeight = act ? '700' : '500';
+    el.setAttribute('aria-current', act ? 'page' : 'false');
+    el.innerHTML = `<span>${t.l}</span><span style="width:16px;height:2px;border-radius:0px;background:${act ? 'var(--b-ink)' : 'transparent'};"></span>`;
+  });
+  document.getElementById('b2-fab').innerHTML = ic('plus', 24);
+
+  const h = document.getElementById('b2-header');
+  if (st.onboarding) {
+    h.innerHTML = `<div class="font-bold tracking-tight" style="font-size:18px;line-height:24px;">İlk Kurulum</div><button class="chip-btn" style="min-height:36px;" onclick="toggleOnboarding()">Çıkış</button>`;
+    return;
+  }
+
+  const right = `
+    <div class="flex items-center">
+      ${st.history.length ? `<button class="hdr-btn" onclick="openHist()" aria-label="Geçmiş ve geri al">${ic('history', 18)}</button>` : ''}
+      ${st.tab === 'flow' ? `<button class="hdr-btn" onclick="st.searchOpen=!st.searchOpen;render();if(st.searchOpen)setTimeout(()=>document.getElementById('b2-search')?.focus(),40);" aria-label="Harcamalarda ara" style="color:${st.searchOpen ? 'var(--b-text)' : 'var(--b-text2)'};">${ic('search', 18)}</button>` : ''}
+      <button class="hdr-btn" onclick="togglePriv()" aria-label="Gizlilik modunu değiştir" style="color:${st.priv ? 'var(--b-text)' : 'var(--b-text2)'};">${ic(st.priv ? 'eyeOff' : 'eye', 18)}</button>
+      <button class="hdr-btn relative" onclick="openSet()" aria-label="Ayarlar">${ic('sliders', 18)}${liquid() < st.lowBalanceThreshold ? `<span class="w-2 h-2 rounded-full absolute top-2 right-2" style="background:var(--b-caut);"></span>` : ''}</button>
+    </div>`;
+
+  if (st.tab === 'today') {
+    h.innerHTML = `<h1 class="font-bold tracking-tight" style="font-size:18px;line-height:24px;">26 Ara, Cmt</h1>${right}`;
+  } else if (st.tab === 'flow') {
+    h.innerHTML = `<h1 class="font-bold tracking-tight" style="font-size:18px;line-height:24px;">Akış</h1>${right}`;
+  } else {
+    h.innerHTML = `<h1 class="font-bold tracking-tight" style="font-size:18px;line-height:24px;">Cüzdan</h1>${right}`;
+  }
+}
+
+/* ==================== ONBOARDING (3-STEP CARDLESS) ==================== */
+function renderOnboarding() {
+  const z = st.cards.find(c => c.id === 'c1');
+  const n = st.cards.find(c => c.id === 'c3');
+  const liq = liquid();
+  const pool = freePool();
+  const lim = dailyLimit();
+  return `
+  <div class="px-5 pt-4 pb-10">
+    <div class="flex items-center gap-2 mb-6" aria-label="Kurulum adımı">
+      ${[1,2,3].map(i => `<div class="h-[4px] flex-1" style="background:${st.onbStep >= i ? 'var(--b-ink)' : 'var(--b-track)'};"></div>`).join('')}
+    </div>
+
+    ${st.onbStep === 1 ? `
+      <div class="overline">${'Adım 1 / 3 · Likidite Çapası'.toLocaleUpperCase('tr-TR')}</div>
+      <h2 class="mt-2 font-extrabold" style="font-size:28px;line-height:34px;letter-spacing:-0.8px;">Elinizde ne kadar nakit var?</h2>
+      <p class="mt-2 text-sm" style="color:var(--b-text2);">Kart kutusu yok; yalnızca gerçek banka ve nakit toplamı günlük limitinizi hesaplar.</p>
+
+      <div class="mt-8 space-y-5">
+        <div class="pb-3 rule-bot">
+          <label for="onb-z" class="overline block mb-2">${'Ziraat Banka'.toLocaleUpperCase('tr-TR')}</label>
+          <input id="onb-z" type="number" min="0" value="${z.balance}" oninput="updateOnbVal('c1', this.value)" class="w-full bg-transparent outline-none tabular font-extrabold" style="font-size:28px;color:var(--b-text);" />
+        </div>
+        <div class="pb-3 rule-bot">
+          <label for="onb-n" class="overline block mb-2">${'Nakit'.toLocaleUpperCase('tr-TR')}</label>
+          <input id="onb-n" type="number" min="0" value="${n.balance}" oninput="updateOnbVal('c3', this.value)" class="w-full bg-transparent outline-none tabular font-extrabold" style="font-size:28px;color:var(--b-text);" />
+        </div>
+      </div>
+
+      <div class="mt-6 wash-band px-4 py-3 flex items-center justify-between text-sm tabular">
+        <span style="color:var(--b-text2);">Toplam Likidite</span>
+        <span id="onb-liq" class="font-extrabold">${fmt(liq)}</span>
+      </div>
+      <button onclick="st.onbStep=2;render();" class="ink-btn w-full mt-8">Devam Et</button>
+    ` : st.onbStep === 2 ? `
+      <div class="overline">${'Adım 2 / 3 · Sabit Giderler'.toLocaleUpperCase('tr-TR')}</div>
+      <h2 class="mt-2 font-extrabold" style="font-size:28px;line-height:34px;letter-spacing:-0.8px;">Ay sonuna kadar ayrılacak tutar</h2>
+      <p class="mt-2 text-sm" style="color:var(--b-text2);">Kira, fatura ve taksit rezervini düşerek gerçek harcanabilir havuzu koruruz.</p>
+
+      <div class="mt-8 space-y-5">
+        <div class="pb-3 rule-bot">
+          <label for="onb-fix" class="overline block mb-2">${'Sabit & Taksit Rezervi (₺)'.toLocaleUpperCase('tr-TR')}</label>
+          <input id="onb-fix" type="number" min="0" value="${st.fixedReserve}" oninput="st.fixedReserve=Math.max(0,parseInt(this.value,10)||0);updateOnbSummary();" class="w-full bg-transparent outline-none tabular font-extrabold" style="font-size:28px;color:var(--b-text);" />
+        </div>
+        <div class="pb-3 rule-bot">
+          <label for="onb-sal" class="overline block mb-2">${'Maaş Günü (Ayın)'.toLocaleUpperCase('tr-TR')}</label>
+          <input id="onb-sal" type="number" min="1" max="31" value="${st.salaryDay}" oninput="st.salaryDay=Math.min(31,Math.max(1,parseInt(this.value,10)||10));" class="w-full bg-transparent outline-none tabular font-extrabold" style="font-size:28px;color:var(--b-text);" />
+        </div>
+      </div>
+
+      <div class="mt-6 wash-band px-4 py-3 flex items-center justify-between text-sm tabular">
+        <span style="color:var(--b-text2);">Harcanabilir Havuz</span>
+        <span id="onb-pool" class="font-extrabold" style="color:var(--b-pos);">${fmt(pool)}</span>
+      </div>
+      <div class="flex gap-3 mt-8">
+        <button onclick="st.onbStep=1;render();" class="chip-btn flex-1">Geri</button>
+        <button onclick="st.onbStep=3;render();" class="ink-btn flex-1">Hesapla</button>
+      </div>
+    ` : `
+      <div class="overline">${'Adım 3 / 3 · Hazır'.toLocaleUpperCase('tr-TR')}</div>
+      <h2 class="mt-2 font-extrabold" style="font-size:28px;line-height:34px;letter-spacing:-0.8px;">Günlük limitin hazır</h2>
+      <div class="mt-8 wash-band px-5 py-6">
+        <div class="overline">${'Günlük Güvenli Harcama'.toLocaleUpperCase('tr-TR')}</div>
+        <div class="mt-2">${renderHeroNumber(lim, 44, lim === 0 ? 'var(--b-caut)' : 'var(--b-text)')}</div>
+        <div class="mt-4 pt-3 rule-top space-y-2 text-xs tabular">
+          <div class="flex justify-between"><span style="color:var(--b-text2);">Banka &amp; Nakit</span><span class="font-semibold">${fmt(liq)}</span></div>
+          <div class="flex justify-between"><span style="color:var(--b-text2);">Sabit &amp; Taksit</span><span class="font-semibold" style="color:var(--b-caut);">${fmt(-st.fixedReserve)}</span></div>
+          <div class="flex justify-between"><span style="color:var(--b-text2);">÷ ${DAYS_LEFT} gün (Maaş: ${st.salaryDay}. gün)</span><span class="font-bold">${fmt(pool)} → ${fmt(lim)}</span></div>
+        </div>
+      </div>
+      <div class="flex gap-3 mt-8">
+        <button onclick="st.onbStep=2;render();" class="chip-btn flex-1">Geri</button>
+        <button onclick="finishOnboarding()" class="ink-btn flex-1">Başla</button>
+      </div>
+    `}
+  </div>`;
+}
+function updateOnbVal(id, v) {
+  const c = st.cards.find(x => x.id === id);
+  if (c) c.balance = Math.max(0, parseInt(v, 10) || 0);
+  const el = document.getElementById('onb-liq');
+  if (el) el.textContent = fmt(liquid());
+}
+function updateOnbSummary() {
+  const el = document.getElementById('onb-pool');
+  if (el) el.textContent = fmt(freePool());
+}
+function finishOnboarding() {
+  pushHist('İlk kurulum');
+  st.onboarding = false;
+  st.tab = 'today';
+  document.getElementById('b2-onb').className = 'px-2.5 py-1.5 rounded-full border border-[var(--border)] text-[11px] font-semibold transition cursor-pointer';
+  toast('Kurulum tamamlandı');
+  render();
+}
+
+/* ==================== TAB 1: BUGÜN (Synchronized Ambient Horizon) ==================== */
+function getPaceSeries(series) {
+  const lim = dailyLimit();
+  let cum = 0;
+  return series.map((x, i) => {
+    const val = x.d === TODAY && st.zero ? 0 : x.val;
+    cum += val;
+    return { d: x.d, val, ns: val === 0, cum, ideal: (i + 1) * lim };
+  });
+}
+
+function renderLowBalanceBand() {
+  const liq = liquid();
+  if (liq >= st.lowBalanceThreshold) return '';
+  return `
+    <div class="wash-band mt-4 px-5 py-3 flex items-center justify-between gap-3" style="border-left:4px solid var(--b-caut);">
+      <div class="flex items-center gap-2 min-w-0">
+        <span style="color:var(--b-caut);flex-shrink:0;">${ic('alert', 16)}</span>
+        <span class="text-xs font-semibold truncate" style="color:var(--b-text);">Alt limit uyarısı · <span class="tabular">${fmt(liq)}</span></span>
+      </div>
+      <button onclick="setB2Tab('wallet')" class="text-xs font-bold shrink-0 cursor-pointer inline-flex items-center gap-1" style="color:var(--b-caut);min-height:36px;">Cüzdan ${ic('chevR', 14)}</button>
+    </div>`;
+}
+
+function renderToday() {
+  const lim = dailyLimit();
+  const sp = spentToday();
+  const rem = lim - sp;
+  const pct = lim > 0 ? Math.round((sp / lim) * 100) : (sp > 0 ? 100 : 0);
+  const series = st.chartRange === '14d' ? st.s14 : st.sMonth;
+  const pacePts = getPaceSeries(series);
+  const activeDay = st.scrubDay || st.pinnedDay;
+  const activeIdx = activeDay ? pacePts.findIndex(x => x.d === activeDay) : -1;
+  const focusPt = activeIdx >= 0 ? pacePts[activeIdx] : null;
+  const isPace = st.chartMode === 'pace';
+
+  let eyebrow = 'BUGÜN KALAN';
+  let heroNum = rem;
+  let heroColor = 'var(--b-text)';
+  let eyeColor = 'var(--b-text3)';
+
+  if (focusPt) {
+    if (isPace) {
+      const pDiff = focusPt.ideal - focusPt.cum;
+      eyebrow = `${focusPt.d} ARA · ${st.priv ? 'KÜMÜLATİF' : (pDiff < 0 ? 'TEMPO GERİDE ▲' : 'KÜMÜLATİF TEMPO')}`;
+      heroNum = focusPt.cum;
+      heroColor = (!st.priv && pDiff < 0) ? 'var(--b-neg)' : 'var(--b-text)';
+      eyeColor = (!st.priv && pDiff < 0) ? 'var(--b-neg)' : 'var(--b-text3)';
+    } else {
+      const dOver = lim > 0 && focusPt.val > lim;
+      eyebrow = `${focusPt.d} ARA · ${st.priv ? 'GÜNLÜK' : (focusPt.ns ? 'HARCAMASIZ ◆' : (dOver ? 'AŞIM ▲' : 'HARCAMA'))}`;
+      heroNum = focusPt.ns ? 0 : -focusPt.val;
+      heroColor = st.priv ? 'var(--b-text)' : (focusPt.ns ? 'var(--b-ns)' : (dOver ? 'var(--b-neg)' : 'var(--b-text)'));
+      eyeColor = st.priv ? 'var(--b-text3)' : (focusPt.ns ? 'var(--b-ns)' : (dOver ? 'var(--b-neg)' : 'var(--b-text3)'));
+    }
+  } else {
+    if (lim === 0) {
+      eyebrow = 'LİMİT TÜKENDİ';
+      heroColor = 'var(--b-caut)';
+      eyeColor = 'var(--b-caut)';
+    } else if (rem < 0) {
+      eyebrow = 'LİMİT AŞILDI ▲';
+      heroColor = 'var(--b-neg)';
+      eyeColor = 'var(--b-neg)';
+    } else if (sp === 0) {
+      eyebrow = 'BUGÜN KALAN ◆';
+      heroColor = 'var(--b-ns)';
+      eyeColor = 'var(--b-ns)';
+    }
+  }
+
+  const lastPt = pacePts[pacePts.length - 1];
+  const paceDelta = (focusPt ? focusPt.ideal - focusPt.cum : lastPt.ideal - lastPt.cum);
+  const paceStatus = st.priv
+    ? ''
+    : (paceDelta >= 0
+      ? `<span class="tabular font-semibold" style="color:var(--b-pos);">${fmt(paceDelta, { signed: true })} önde ✓</span>`
+      : `<span class="tabular font-semibold" style="color:var(--b-neg);">${fmt(paceDelta)} geride ▲</span>`);
+
+  const nsCount = st.sMonth.filter(x => (x.d === TODAY && st.zero) || x.ns).length;
+  const underCount = st.sMonth.filter(x => { const v = x.d === TODAY && st.zero ? 0 : x.val; return v > 0 && v <= lim; }).length;
+
+  const catTotal = st.cats.reduce((s, c) => s + c.amount, 0);
+  const visCats = st.allCats ? st.cats : st.cats.slice(0, 3);
+  const pool = freePool();
+
+  return `
+  <div>
+    <!-- Synchronized Hero + Ambient Horizon -->
+    <section class="pt-3">
+      <div class="px-5">
+        <div id="b2-hero-eyebrow" class="overline" style="color:${eyeColor};">${eyebrow.toLocaleUpperCase('tr-TR')}</div>
+        <div id="b2-hero-num" class="mt-1">${renderHeroNumber(heroNum, 44, heroColor)}</div>
+        <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs" style="color:var(--b-text2);">
+          <span class="tabular">${fmtP(sp)} / ${fmt(lim)} · ${fmtPct(pct)}${!st.priv && lim > 0 && rem < 0 ? ' <span style="color:var(--b-neg);font-weight:700;">▲</span>' : ''}</span>
+          <button onclick="st.formulaOpen=!st.formulaOpen;render();" class="font-semibold inline-flex items-center gap-1 cursor-pointer" style="color:var(--b-text);min-height:36px;">
+            <span>Maaşa ${DAYS_LEFT} gün</span>
+            <span style="display:inline-flex;transform:rotate(${st.formulaOpen ? 180 : 0}deg);transition:transform 140ms;">${ic('chevD', 14)}</span>
+          </button>
+        </div>
+
+        ${!focusPt && sp === 0 && lim > 0 ? `
+          <button onclick="toggleNS()" class="chip-btn mt-3" style="color:var(--b-ns);border-color:var(--b-ns);">◆ ${st.markedNS ? 'Harcamadım ✓' : 'Harcamadım'}</button>
+        ` : ''}
+      </div>
+
+      ${renderLowBalanceBand()}
+
+      ${st.formulaOpen ? `
+        <div class="mt-3 mx-5 pt-3 pb-2 rule-top space-y-2 text-xs tabular">
+          <div class="flex justify-between"><span style="color:var(--b-text2);">Banka &amp; Nakit</span><span class="font-semibold">${fmt(liquid())}</span></div>
+          <div class="flex justify-between"><span style="color:var(--b-text2);">Sabit &amp; Taksit</span><span class="font-semibold" style="color:var(--b-caut);">${fmt(-st.fixedReserve)}</span></div>
+          <div class="flex justify-between"><span style="color:var(--b-text2);">Harcanabilir Havuz</span><span class="font-semibold">${fmt(pool)}</span></div>
+          <div class="flex justify-between pt-2 rule-top"><span style="color:var(--b-text2);">÷ ${DAYS_LEFT} gün</span><span class="font-bold">${fmt(lim)}/gün</span></div>
+        </div>
+      ` : ''}
+
+      <!-- Edge-to-Edge 0px-Margin Horizon SVG -->
+      <div id="b2-horizon" class="horizon-scrub mt-4 px-0" tabindex="0" role="slider" aria-label="Harcama ufuk grafiği" aria-valuemin="${series[0].d}" aria-valuemax="${series[series.length - 1].d}" aria-valuenow="${activeDay || TODAY}">
+        ${renderHorizonSVG(pacePts, lim)}
+      </div>
+
+      ${!isPace && st.pinnedDay ? `
+        <div class="wash-band px-5 py-1 flex items-center justify-between text-xs">
+          <button class="hdr-btn" onclick="stepPinnedDay(-1)" aria-label="Önceki gün">${ic('chevL', 16)}</button>
+          <div class="flex items-center gap-2 tabular font-semibold">
+            <span>${st.pinnedDay} Ara</span>
+            <span>·</span>
+            <span style="color:${st.priv ? 'var(--b-text2)' : (focusPt && focusPt.ns ? 'var(--b-ns)' : (focusPt && focusPt.val > lim ? 'var(--b-neg)' : 'var(--b-text)'))};">${focusPt && focusPt.ns ? '0 ₺ ◆' : fmt(focusPt ? -focusPt.val : 0)}</span>
+            <button onclick="st.pinnedDay=null;st.scrubDay=null;render();" class="underline font-bold ml-1 cursor-pointer" style="color:var(--b-text2);">Sıfırla</button>
+          </div>
+          <button class="hdr-btn" onclick="stepPinnedDay(1)" aria-label="Sonraki gün">${ic('chevR', 16)}</button>
+        </div>
+      ` : ''}
+
+      <!-- Mode / Range Switcher + Pace Delta -->
+      <div class="px-5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-4">
+          <button onclick="st.chartMode='pace';st.scrubDay=null;st.pinnedDay=null;render();" class="mode-tab" style="font-weight:${isPace ? 700 : 500};color:${isPace ? 'var(--b-text)' : 'var(--b-text3)'};border-bottom-color:${isPace ? 'var(--b-ink)' : 'transparent'};">Tempo</button>
+          <button onclick="st.chartMode='daily';st.scrubDay=null;st.pinnedDay=null;render();" class="mode-tab" style="font-weight:${!isPace ? 700 : 500};color:${!isPace ? 'var(--b-text)' : 'var(--b-text3)'};border-bottom-color:${!isPace ? 'var(--b-ink)' : 'transparent'};">Günlük</button>
+        </div>
+        <div class="flex items-center gap-3">
+          ${isPace && paceStatus ? `<span class="text-xs">${paceStatus}</span>` : ''}
+          <button onclick="st.chartRange='14d';st.scrubDay=null;st.pinnedDay=null;render();" class="mode-tab" style="font-weight:${st.chartRange === '14d' ? 700 : 500};color:${st.chartRange === '14d' ? 'var(--b-text)' : 'var(--b-text3)'};border-bottom-color:${st.chartRange === '14d' ? 'var(--b-ink)' : 'transparent'};">14G</button>
+          <button onclick="st.chartRange='month';st.scrubDay=null;st.pinnedDay=null;render();" class="mode-tab" style="font-weight:${st.chartRange === 'month' ? 700 : 500};color:${st.chartRange === 'month' ? 'var(--b-text)' : 'var(--b-text3)'};border-bottom-color:${st.chartRange === 'month' ? 'var(--b-ink)' : 'transparent'};">Ay</button>
+        </div>
+      </div>
+
+      <!-- Split Summary Row (2 Separate Touch Targets) -->
+      <div class="rule-top rule-bot flex flex-wrap items-center justify-between px-5">
+        <button onclick="setB2Tab('wallet')" class="min-h-[48px] inline-flex items-center gap-1 text-xs font-semibold cursor-pointer pr-2" style="color:var(--b-text);">
+          <span>Bakiye <span class="tabular font-bold">${fmt(liquid())}</span></span>
+          ${ic('chevR', 14)}
+        </button>
+        <button onclick="openStreaks()" class="min-h-[48px] inline-flex items-center gap-2 text-xs font-semibold tabular cursor-pointer pl-2" style="color:var(--b-text2);">
+          <span style="color:var(--b-ns);">${nsCount} Harcamasız ◆</span>
+          <span>·</span>
+          <span style="color:var(--b-pos);">${underCount} Limit Altı ✓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 32px Breath → Continuous Swiss Today Ledger -->
+    <section class="mt-8">
+      <div class="px-5 pb-2 flex items-baseline justify-between">
+        <h2 class="overline">${'Bugün'.toLocaleUpperCase('tr-TR')}</h2>
+        <span class="tabular text-xs font-bold" style="color:${sp > 0 ? 'var(--b-text2)' : 'var(--b-ns)'};">${sp > 0 ? fmt(-sp) : '0 ₺'}</span>
+      </div>
+      <div class="rule-top">
+        ${!st.zero && st.todayItems.length ? st.todayItems.map((e, i) => `
+          ${i > 0 ? '<div class="inset-rule"></div>' : ''}
+          <button onclick="openDetail('${e.id}','today')" class="ledger-row">
+            <div class="flex items-center gap-3 min-w-0">
+              <span style="color:var(--b-text3);flex-shrink:0;">${catIcon(e.cat)}</span>
+              <div class="min-w-0">
+                <div class="font-semibold truncate" style="font-size:15px;line-height:20px;">${escHtml(e.title)}</div>
+                <div style="font-size:12px;line-height:16px;color:var(--b-text3);">${escHtml(e.cat)} · ${escHtml(e.card)}</div>
+              </div>
+            </div>
+            <span class="tabular font-bold shrink-0 inline-flex items-center gap-1" style="font-size:15px;line-height:20px;color:var(--b-neg);">${fmt(-e.amount)} ${ic('chevR', 14)}</span>
+          </button>
+        `).join('') : `<div class="px-5 py-4 text-xs font-medium" style="color:var(--b-ns);">◆ Bugün harcama yok</div>`}
+
+        <div class="inset-rule"></div>
+        <div class="ledger-row static-row">
+          <div class="flex items-center gap-3 min-w-0">
+            <span style="color:var(--b-text3);flex-shrink:0;">${ic('repeat', 16)}</span>
+            <div class="min-w-0">
+              <div class="font-semibold truncate" style="font-size:15px;line-height:20px;">${escHtml(st.dueSub.name)}</div>
+              <div class="tabular" style="font-size:12px;line-height:16px;color:var(--b-text3);">${escHtml(st.dueSub.card)} · ${fmt(st.dueSub.amount)}</div>
+            </div>
+          </div>
+          <button onclick="toggleDueSub()" class="chip-btn" style="min-width:84px;color:${st.dueSub.done ? 'var(--b-pos)' : 'var(--b-text)'};border-color:${st.dueSub.done ? 'var(--b-pos)' : 'var(--b-control)'};">${st.dueSub.done ? 'Çekildi ✓' : 'Çekildi'}</button>
+        </div>
+
+        <div class="inset-rule"></div>
+        <div class="ledger-row static-row">
+          <div class="flex items-center gap-3 min-w-0">
+            <span style="color:var(--b-rem);flex-shrink:0;">${ic('bell', 16)}</span>
+            <div class="min-w-0">
+              <div class="font-semibold truncate" style="font-size:15px;line-height:20px;">${escHtml(st.remItem.title)}</div>
+              <div class="tabular" style="font-size:12px;line-height:16px;color:var(--b-text3);">${st.remItem.time}</div>
+            </div>
+          </div>
+          <button onclick="st.remItem.done=!st.remItem.done;pushHist('Anımsatıcı');render();" class="chip-btn" style="min-width:84px;color:${st.remItem.done ? 'var(--b-pos)' : 'var(--b-text)'};border-color:${st.remItem.done ? 'var(--b-pos)' : 'var(--b-control)'};">${st.remItem.done ? 'Tamam ✓' : 'Tamam'}</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 32px Breath → Hairline Categories with 4px Track & % -->
+    <section class="mt-8">
+      <div class="px-5 pb-2 flex items-baseline justify-between">
+        <h2 class="overline">${'Kategoriler'.toLocaleUpperCase('tr-TR')}</h2>
+        <span class="tabular text-xs font-bold">${fmt(catTotal)}</span>
+      </div>
+      <div class="rule-top">
+        ${visCats.map(c => {
+          const share = catTotal > 0 ? Math.round((c.amount / catTotal) * 100) : 0;
+          return `
+          <button onclick="openCat('${escHtml(c.name)}')" class="press-row px-5 py-3 block rule-bot">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <span style="color:var(--b-text3);flex-shrink:0;">${catIcon(c.name)}</span>
+                <span class="font-semibold truncate" style="font-size:15px;line-height:20px;">${escHtml(c.name)}</span>
+              </div>
+              <div class="flex items-center gap-3 tabular shrink-0">
+                <span class="text-xs" style="color:var(--b-text3);">${fmtPct(share)}</span>
+                <span class="font-bold" style="font-size:15px;line-height:20px;min-width:80px;text-align:right;">${fmt(c.amount)}</span>
+              </div>
+            </div>
+            <div class="w-full h-[4px]" style="background:var(--b-track);">
+              <div class="h-full" style="width:${st.priv ? 0 : share}%;background:var(--b-ink);"></div>
+            </div>
+          </button>`;
+        }).join('')}
+        <button onclick="st.allCats=!st.allCats;render();" class="press-row px-5 min-h-[44px] flex items-center justify-between text-xs font-semibold" style="color:var(--b-text2);">
+          <span>${st.allCats ? 'Daha az göster' : `Tüm kategoriler (${st.cats.length})`}</span>
+          ${ic('chevR', 14)}
+        </button>
+      </div>
+    </section>
+  </div>`;
+}
+
+function renderHorizonSVG(pts, lim) {
+  const W = 392, H = 132, pT = 18, pB = 22;
+  const pH = H - pT - pB;
+
+  if (st.priv) {
+    const midY = pT + pH / 2;
+    return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-[132px] block" aria-hidden="true">
+      <line x1="20" y1="${midY}" x2="${W - 20}" y2="${midY}" stroke="var(--b-refline)" stroke-width="2" stroke-dasharray="4 4"/>
+      <text x="${W / 2}" y="${midY - 10}" font-size="11" fill="var(--b-text3)" text-anchor="middle" font-weight="600">Grafik gizlendi</text>
+      <text x="20" y="${H - 4}" font-size="11" fill="var(--b-text3)" font-weight="600">${pts[0].d} Ara</text>
+      <text x="${W - 20}" y="${H - 4}" font-size="11" fill="var(--b-text3)" text-anchor="end" font-weight="600">${pts[pts.length - 1].d} Ara</text>
+    </svg>`;
+  }
+
+  const activeDay = st.scrubDay || st.pinnedDay;
+
+  if (st.chartMode === 'daily') {
+    const maxV = Math.max(Math.max(lim, 400) * 1.35, ...pts.map(x => x.val));
+    const limY = pT + pH - (lim / maxV) * pH;
+    const step = W / pts.length;
+    return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-[132px] block">
+      <line x1="0" y1="${limY.toFixed(1)}" x2="${W}" y2="${limY.toFixed(1)}" stroke="var(--b-refline)" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="${W - 20}" y="${Math.max(12, limY - 6).toFixed(1)}" font-size="11" fill="var(--b-text3)" text-anchor="end" font-weight="600">Limit ${fmt(lim)}</text>
+      ${pts.map((x, i) => {
+        const cx = (i + 0.5) * step;
+        const sel = activeDay === x.d;
+        const over = lim > 0 && x.val > lim;
+        const col = over ? 'var(--b-neg)' : (sel ? 'var(--b-ink)' : 'var(--b-pos)');
+        if (x.ns) {
+          return `<polygon data-day="${x.d}" points="${cx.toFixed(1)},${(pT + pH - 10).toFixed(1)} ${(cx + 4).toFixed(1)},${(pT + pH - 6).toFixed(1)} ${cx.toFixed(1)},${(pT + pH - 2).toFixed(1)} ${(cx - 4).toFixed(1)},${(pT + pH - 6).toFixed(1)}" fill="var(--b-ns)"/>`;
+        }
+        const bw = pts.length > 16 ? 6 : 8;
+        const bh = Math.max(4, (x.val / maxV) * pH);
+        return `<rect data-day="${x.d}" x="${(cx - bw / 2).toFixed(1)}" y="${(pT + pH - bh).toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" rx="0" fill="${col}" fill-opacity="${sel || over ? 1 : 0.72}"/>`;
+      }).join('')}
+      <line x1="0" y1="${pT + pH}" x2="${W}" y2="${pT + pH}" stroke="var(--b-hairline)" stroke-width="1"/>
+      <text x="20" y="${H - 4}" font-size="11" fill="var(--b-text3)" font-weight="600">${pts[0].d} Ara</text>
+      <text x="${W - 20}" y="${H - 4}" font-size="11" fill="var(--b-text)" text-anchor="end" font-weight="700">${pts[pts.length - 1].d} Ara</text>
+    </svg>`;
+  }
+
+  const maxY = Math.max(pts[pts.length - 1].ideal, pts[pts.length - 1].cum, 100) * 1.12;
+  const toX = i => (i / Math.max(1, pts.length - 1)) * (W - 32) + 16;
+  const toY = v => pT + pH - (v / maxY) * pH;
+  const dLine = pts.map((p, i) => `${i ? 'L' : 'M'} ${toX(i).toFixed(1)} ${toY(p.cum).toFixed(1)}`).join(' ');
+  const dArea = `${dLine} L ${toX(pts.length - 1).toFixed(1)} ${pT + pH} L ${toX(0).toFixed(1)} ${pT + pH} Z`;
+  const activeIdx = activeDay ? Math.max(0, pts.findIndex(p => p.d === activeDay)) : pts.length - 1;
+  const activePt = pts[activeIdx];
+  const ax = toX(activeIdx), ay = toY(activePt.cum);
+  const overPace = activePt.cum > activePt.ideal || (lim > 0 && spentToday() > lim);
+  const strokeCol = overPace ? 'var(--b-neg)' : 'var(--b-pos)';
+
+  return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-[132px] block">
+    <defs>
+      <linearGradient id="b2HorFill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${strokeCol}" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="${strokeCol}" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <line x1="16" y1="${toY(pts[0].ideal).toFixed(1)}" x2="${W - 16}" y2="${toY(pts[pts.length - 1].ideal).toFixed(1)}" stroke="var(--b-refline)" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="${W - 16}" y="${Math.max(12, toY(pts[pts.length - 1].ideal) - 6).toFixed(1)}" font-size="11" fill="var(--b-text3)" text-anchor="end" font-weight="600">İdeal</text>
+    <path d="${dArea}" fill="url(#b2HorFill)"/>
+    <path d="${dLine}" fill="none" stroke="${strokeCol}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    ${activeDay ? `<line x1="${ax.toFixed(1)}" y1="${pT}" x2="${ax.toFixed(1)}" y2="${pT + pH}" stroke="var(--b-refline)" stroke-width="1" stroke-dasharray="2 4"/>` : ''}
+    <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="8" fill="${strokeCol}" fill-opacity="0.22"/>
+    <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="4" fill="${strokeCol}" stroke="var(--b-canvas)" stroke-width="2"/>
+    <text x="16" y="${H - 4}" font-size="11" fill="var(--b-text3)" font-weight="600">${pts[0].d} Ara</text>
+    <text x="${W - 16}" y="${H - 4}" font-size="11" fill="var(--b-text)" text-anchor="end" font-weight="700">${pts[pts.length - 1].d} Ara</text>
+  </svg>`;
+}
+
+function stepPinnedDay(dir) {
+  const series = st.chartRange === '14d' ? st.s14 : st.sMonth;
+  const idx = series.findIndex(x => x.d === st.pinnedDay);
+  if (idx < 0) return;
+  const next = Math.max(0, Math.min(series.length - 1, idx + dir));
+  st.pinnedDay = series[next].d;
+  st.scrubDay = null;
+  render();
+}
+
+/* ==================== TAB 2: AKIŞ (Zero-Duplication Calendar + Plan) ==================== */
+function dayMeta(d) {
+  const lim = dailyLimit();
+  if (st.monthIdx !== TODAY_MONTH_IDX || d > TODAY) return { sp: 0, ns: false, over: false, under: false, fut: st.monthIdx > TODAY_MONTH_IDX || (st.monthIdx === TODAY_MONTH_IDX && d > TODAY) };
+  if (d === TODAY) {
+    const s = spentToday();
+    return { sp: s, ns: s === 0, over: lim > 0 && s > lim, under: s > 0 && s <= lim, fut: false };
+  }
+  const h = st.sMonth.find(x => x.d === d);
+  return h ? { sp: h.val, ns: h.ns, over: lim > 0 && h.val > lim, under: h.val > 0 && h.val <= lim, fut: false } : { sp: 0, ns: false, over: false, under: false, fut: false };
+}
+
+function renderFlow() {
+  const wk = [21, 22, 23, 24, 25, 26, 27];
+  const isSearching = st.q.trim().length > 0;
+  const cell = d => {
+    const m = dayMeta(d), sel = st.selDay === d && st.monthIdx === TODAY_MONTH_IDX;
+    let marker = '<span style="height:10px;"></span>';
+    if (!st.priv) {
+      if (m.over) marker = `<span style="font-size:10px;line-height:10px;color:${sel ? 'var(--b-ink-fg)' : 'var(--b-neg)'};">▲</span>`;
+      else if (m.ns) marker = `<span style="font-size:10px;line-height:10px;color:${sel ? 'var(--b-ink-fg)' : 'var(--b-ns)'};">◆</span>`;
+      else if (m.under) marker = `<span style="font-size:10px;line-height:10px;color:${sel ? 'var(--b-ink-fg)' : 'var(--b-pos)'};">•</span>`;
+    }
+    return `<button onclick="st.selDay=${d};render();" aria-label="${d} ${MONTHS[st.monthIdx]}${st.priv ? '' : m.over ? ', limit aşımı' : m.ns ? ', harcamasız' : ''}" class="min-h-[44px] w-[44px] flex flex-col items-center justify-center gap-1 cursor-pointer rounded-full mx-auto" style="background:${sel ? 'var(--b-ink)' : 'transparent'};color:${sel ? 'var(--b-ink-fg)' : (m.fut ? 'var(--b-text3)' : 'var(--b-text)')};">
+      <span class="tabular font-bold" style="font-size:14px;line-height:16px;">${d}</span>
+      ${marker}
+    </button>`;
+  };
+  const selM = dayMeta(st.selDay);
+  const selItems = st.monthIdx !== TODAY_MONTH_IDX ? [] : (st.selDay === TODAY ? (st.zero ? [] : st.todayItems) : st.past.filter(p => p.day === st.selDay));
+  const isOtherMonth = st.monthIdx !== TODAY_MONTH_IDX;
+
+  return `
+  <div>
+    ${st.searchOpen ? `
+      <div class="px-5 py-2 rule-bot flex items-center gap-2">
+        <span style="color:var(--b-text3);">${ic('search', 16)}</span>
+        <input id="b2-search" value="${escHtml(st.q)}" oninput="st.q=this.value;updateB2Search();" placeholder="Harcama, kategori veya hesap ara..." class="flex-1 min-h-[44px] bg-transparent outline-none" style="font-size:14px;color:var(--b-text);"/>
+        ${st.q ? `<button onclick="st.q='';render();" class="hdr-btn" aria-label="Aramayı temizle">${ic('x', 16)}</button>` : ''}
+      </div>` : ''}
+
+    <!-- Underline Filter Rail -->
+    <div class="px-5 flex items-center gap-6 rule-bot" role="tablist">
+      ${[{ k: 'moves', l: 'Hareketler' }, { k: 'recurring', l: 'Düzenli' }, { k: 'balance', l: 'Bakiye' }].map(f => `
+        <button role="tab" aria-selected="${st.flowView === f.k}" onclick="st.flowView='${f.k}';render();" class="rail-tab" style="color:${st.flowView === f.k ? 'var(--b-text)' : 'var(--b-text3)'};border-bottom-color:${st.flowView === f.k ? 'var(--b-ink)' : 'transparent'};">${f.l}</button>
+      `).join('')}
+    </div>
+
+    ${st.flowView === 'moves' ? `
+      <div id="b2-cal-wrap" style="display:${isSearching ? 'none' : 'block'};">
+        <!-- Month Switcher & Bugün Jump (44x44 arrows) -->
+        <div class="px-3 pt-2 flex items-center justify-between">
+          <div class="flex items-center">
+            <button class="hdr-btn" onclick="st.monthIdx=(st.monthIdx+11)%12;render();" aria-label="Önceki ay">${ic('chevL', 16)}</button>
+            <span class="font-bold tracking-tight px-1" style="font-size:15px;line-height:20px;">${MONTHS[st.monthIdx]} 2026</span>
+            <button class="hdr-btn" onclick="st.monthIdx=(st.monthIdx+1)%12;render();" aria-label="Sonraki ay">${ic('chevR', 16)}</button>
+          </div>
+          ${isOtherMonth || st.selDay !== TODAY ? `<button onclick="st.monthIdx=TODAY_MONTH_IDX;st.selDay=TODAY;render();" class="chip-btn" style="min-height:36px;">Bugüne Dön</button>` : ''}
+        </div>
+
+        <!-- Edge-to-Edge Calendar (WCAG 1.4.1 shapes) -->
+        <div class="px-2 pt-2 pb-1">
+          <div class="grid grid-cols-7 mb-1">${DAYS_S.map(d => `<div class="text-center text-[11px] font-bold" style="color:var(--b-text3);">${d}</div>`).join('')}</div>
+          ${st.calOpen
+            ? `<div class="grid grid-cols-7 gap-y-1"><div></div>${Array.from({ length: 31 }, (_, i) => cell(i + 1)).join('')}</div>`
+            : `<div class="grid grid-cols-7">${wk.map(cell).join('')}</div>`
+          }
+          <button onclick="st.calOpen=!st.calOpen;render();" class="w-full min-h-[44px] flex items-center justify-center cursor-pointer" style="color:var(--b-text3);" aria-label="${st.calOpen ? 'Takvimi daralt' : 'Tam ayı göster'}">
+            <span style="display:inline-flex;transform:rotate(${st.calOpen ? 180 : 0}deg);transition:transform 140ms;">${ic('chevD', 16)}</span>
+          </button>
+        </div>
+
+        <!-- Full-Bleed bg.wash Day Focus Band (Excluded from DİĞER GÜNLER!) -->
+        <section class="wash-band px-5 py-4">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="overline" style="color:var(--b-text);">${`${st.selDay} ${MONTHS[st.monthIdx].slice(0, 3)} · ${selM.fut ? 'PLAN' : (st.priv ? '••••' : (selM.ns ? 'HARCAMASIZ ◆' : fmt(-selM.sp)))}`.toLocaleUpperCase('tr-TR')}</span>
+            <button onclick="openNP('expense', null, ${st.selDay})" class="chip-btn" style="min-height:36px;padding:0 10px;">+ Ekle</button>
+          </div>
+          ${selItems.length ? selItems.map((it, idx) => `
+            ${idx > 0 ? '<div class="rule-top"></div>' : ''}
+            <button onclick="openDetail('${it.id}','${st.selDay === TODAY ? 'today' : 'past'}')" class="press-row py-2 flex items-center justify-between gap-2 min-h-[44px]">
+              <div class="flex items-center gap-2 min-w-0">
+                <span style="color:var(--b-text3);flex-shrink:0;">${catIcon(it.cat)}</span>
+                <span class="font-semibold text-sm truncate">${escHtml(it.title)} <span style="color:var(--b-text3);font-size:12px;font-weight:500;">· ${escHtml(it.card)}</span></span>
+              </div>
+              <span class="tabular font-bold text-sm shrink-0" style="color:var(--b-neg);">${fmt(-it.amount)}</span>
+            </button>`).join('') : `
+            <div class="flex flex-wrap items-center justify-between gap-2 py-1">
+              <span class="text-xs" style="color:var(--b-text2);">${selM.fut ? 'Planlı hareket yok.' : 'Bu gün için harcama kaydı yok.'}</span>
+              ${!selM.fut && st.monthIdx === TODAY_MONTH_IDX && st.selDay === TODAY && dailyLimit() > 0 ? `<button onclick="toggleNS()" class="chip-btn" style="min-height:36px;color:var(--b-ns);border-color:var(--b-ns);">◆ ${st.markedNS ? 'Harcamadım ✓' : 'Harcamadım'}</button>` : ''}
+            </div>`}
+        </section>
+      </div>
+
+      <div id="b2-ledger-list" class="${isSearching ? 'mt-4' : 'mt-6'}">${buildB2Ledger()}</div>
+    ` : st.flowView === 'recurring' ? renderB2Recurring() : renderB2Balance()}
+  </div>`;
+}
+
+function buildB2Ledger() {
+  const q = st.q.trim().toLocaleLowerCase('tr-TR');
+  const isSearching = q.length > 0;
+  const isOtherMonth = st.monthIdx !== TODAY_MONTH_IDX;
+  const rawAll = isOtherMonth ? [] : [
+    ...(!st.zero ? st.todayItems.map(e => ({ ...e, day: TODAY, src: 'today' })) : []),
+    ...st.past.map(e => ({ ...e, src: 'past' }))
+  ];
+  const filtered = rawAll.filter(e => !isSearching || `${e.title} ${e.cat} ${e.card}`.toLocaleLowerCase('tr-TR').includes(q));
+
+  // Zero-duplication: exclude selDay when NOT searching
+  const visible = isSearching ? filtered : filtered.filter(e => e.day !== st.selDay);
+  const totalMatch = filtered.reduce((s, e) => s + e.amount, 0);
+
+  const searchBar = isSearching ? `
+    <div class="wash-band px-5 py-3 mb-4 flex items-center justify-between gap-2">
+      <div class="text-xs tabular" style="color:var(--b-text2);">
+        <span class="font-bold" style="color:var(--b-text);">${filtered.length}</span> sonuç · <span class="font-bold" style="color:var(--b-text);">${fmt(totalMatch)}</span>
+      </div>
+      <button onclick="st.q='';render();" class="chip-btn" style="min-height:36px;">Aramayı Temizle</button>
+    </div>` : '';
+
+  const groups = {};
+  visible.forEach(e => (groups[e.day] = groups[e.day] || []).push(e));
+  const keys = Object.keys(groups).map(Number).sort((a, b) => b - a);
+  if (!keys.length) {
+    return `${searchBar}<div class="px-5 py-8 text-center">
+      <div class="text-sm font-semibold mb-2" style="color:var(--b-text2);">${isSearching ? 'Aramanızla eşleşen kayıt yok.' : (isOtherMonth ? `${MONTHS[st.monthIdx]} ayında kayıt bulunamadı.` : 'Başka gün kaydı yok.')}</div>
+      ${isSearching ? `<button onclick="st.q='';render();" class="chip-btn mt-2">Aramayı Temizle</button>` : ''}
+    </div>`;
+  }
+
+  return `${searchBar}
+    ${!isSearching ? `<div class="px-5 pb-2 overline">${'Diğer Günler'.toLocaleUpperCase('tr-TR')}</div>` : ''}
+    ${keys.map(dk => {
+      const items = groups[dk];
+      const sum = items.reduce((s, e) => s + e.amount, 0);
+      return `<div class="mb-6">
+        <div class="px-5 pb-2 flex items-baseline justify-between"><span class="overline">${`${dk} Ara`.toLocaleUpperCase('tr-TR')}</span><span class="tabular text-xs font-bold" style="color:var(--b-text2);">${fmt(-sum)}</span></div>
+        <div class="rule-top">
+          ${items.map((it, i) => `
+            ${i > 0 ? '<div class="inset-rule"></div>' : ''}
+            <button onclick="openDetail('${it.id}','${it.src}')" class="ledger-row">
+              <div class="flex items-center gap-3 min-w-0">
+                <span style="color:var(--b-text3);flex-shrink:0;">${catIcon(it.cat)}</span>
+                <div class="min-w-0">
+                  <div class="font-semibold truncate" style="font-size:15px;line-height:20px;">${escHtml(it.title)}</div>
+                  <div style="font-size:12px;line-height:16px;color:var(--b-text3);">${escHtml(it.cat)} · ${escHtml(it.card)}</div>
+                </div>
+              </div>
+              <span class="tabular font-bold shrink-0" style="font-size:15px;line-height:20px;color:var(--b-neg);">${fmt(-it.amount)}</span>
+            </button>`).join('')}
+        </div>
+      </div>`;
+    }).join('')}`;
+}
+function updateB2Search() {
+  const isSearching = st.q.trim().length > 0;
+  const cal = document.getElementById('b2-cal-wrap');
+  if (cal) cal.style.display = isSearching ? 'none' : 'block';
+  const el = document.getElementById('b2-ledger-list');
+  if (el) {
+    el.className = isSearching ? 'mt-4' : 'mt-6';
+    el.innerHTML = buildB2Ledger();
+  }
+}
+
+function renderB2Recurring() {
+  const isSub = st.recKind === 'subs';
+  const act = isSub ? st.subs.filter(x => x.active) : st.incomes;
+  const paused = isSub ? st.subs.filter(x => !x.active) : [];
+  return `
+    <!-- Horizontally Scrollable 7-Day Hairline Ticker -->
+    <div class="mt-4">
+      <div class="px-5 pb-2 overline">${'Yaklaşan 7 Gün'.toLocaleUpperCase('tr-TR')}</div>
+      <div class="rule-top rule-bot flex overflow-x-auto no-scrollbar">
+        <div class="px-4 py-3 shrink-0" style="min-width:136px;border-right:1px solid var(--b-hairline);"><div class="text-xs" style="color:var(--b-text3);">2 gün · Spor Salonu</div><div class="tabular font-bold text-sm mt-1">${fmt(-1106)}</div></div>
+        <div class="px-4 py-3 shrink-0" style="min-width:136px;border-right:1px solid var(--b-hairline);"><div class="text-xs" style="color:var(--b-text3);">4 gün · Taksit</div><div class="tabular font-bold text-sm mt-1">${fmt(-1250)}</div></div>
+        <div class="px-4 py-3 shrink-0" style="min-width:136px;"><div class="text-xs" style="color:var(--b-text3);">5 gün · Burs / Gelir</div><div class="tabular font-bold text-sm mt-1" style="color:var(--b-pos);">${fmt(8500, { signed: true })}</div></div>
+      </div>
+    </div>
+
+    <div class="mt-6">
+      <div class="px-5 flex items-center justify-between rule-bot">
+        <div class="flex gap-5">
+          <button onclick="st.recKind='subs';render();" class="rail-tab" style="color:${isSub ? 'var(--b-text)' : 'var(--b-text3)'};border-bottom-color:${isSub ? 'var(--b-ink)' : 'transparent'};">Abonelik</button>
+          <button onclick="st.recKind='inc';render();" class="rail-tab" style="color:${!isSub ? 'var(--b-text)' : 'var(--b-text3)'};border-bottom-color:${!isSub ? 'var(--b-ink)' : 'transparent'};">Gelir</button>
+        </div>
+        <button onclick="openNP('${isSub ? 'expense' : 'income'}')" class="text-xs font-bold cursor-pointer min-h-[44px] inline-flex items-center">+ Ekle</button>
+      </div>
+      <div>
+        ${act.map((x, i) => {
+          const done = isSub ? x.charged : x.confirmed;
+          return `${i > 0 ? '<div class="inset-rule"></div>' : ''}
+          <div class="ledger-row static-row">
+            <div class="min-w-0">
+              <div class="font-semibold truncate" style="font-size:15px;line-height:20px;">${escHtml(x.name)}</div>
+              <div class="tabular" style="font-size:12px;line-height:16px;color:var(--b-text3);">${x.day}. gün · ${escHtml(x.dur)}</div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="tabular font-bold" style="font-size:15px;line-height:20px;color:${isSub ? 'var(--b-text)' : 'var(--b-pos)'};">${fmt(x.amount)}</span>
+              <button onclick="toggleRec('${isSub ? 's' : 'i'}','${x.id}')" class="chip-btn" style="min-width:80px;color:${done ? 'var(--b-pos)' : 'var(--b-text)'};border-color:${done ? 'var(--b-pos)' : 'var(--b-control)'};">${done ? (isSub ? 'Çekildi ✓' : 'Yattı ✓') : (isSub ? 'Çekildi' : 'Yattı')}</button>
+            </div>
+          </div>`;
+        }).join('')}
+        ${paused.length ? `
+          <button onclick="st.showPaused=!st.showPaused;render();" class="ledger-row rule-top" style="color:var(--b-text2);font-size:12px;font-weight:700;">
+            <span>Durdurulanlar (${paused.length})</span><span style="display:inline-flex;transform:rotate(${st.showPaused ? 180 : 0}deg);">${ic('chevD', 14)}</span>
+          </button>
+          ${st.showPaused ? paused.map(p => `
+            <div class="ledger-row static-row wash-band">
+              <div class="min-w-0">
+                <div class="font-semibold text-sm" style="color:var(--b-text2);">${escHtml(p.name)}</div>
+                <div class="tabular text-xs" style="color:var(--b-text3);">${fmt(p.amount)} · Durduruldu</div>
+              </div>
+              <button onclick="resumeSub('${p.id}')" class="chip-btn">Sürdür</button>
+            </div>`).join('') : ''}
+        ` : ''}
+      </div>
+    </div>`;
+}
+
+function renderB2Balance() {
+  return `<div class="mt-6">
+    <div class="px-5 pb-2 flex items-center justify-between">
+      <span class="overline">${'Bakiye Kayıtları'.toLocaleUpperCase('tr-TR')}</span>
+      <button onclick="openReconcile('anchor')" class="chip-btn" style="min-height:36px;">+ Eşitle</button>
+    </div>
+    <div class="rule-top">
+      ${st.logs.map((b, i) => `
+        ${i > 0 ? '<div class="inset-rule"></div>' : ''}
+        <div class="ledger-row static-row">
+          <div><div class="font-semibold" style="font-size:15px;">${b.day} Ara</div><div class="tabular" style="font-size:12px;color:var(--b-text3);">Borç ${fmt(b.debt)}</div></div>
+          <span class="tabular font-bold" style="font-size:15px;">${fmt(b.total)}</span>
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+/* ==================== TAB 3: CÜZDAN (Double-Entry & Swiss Statement) ==================== */
+function renderWallet() {
+  if (st.acctDetailId) return renderAccountStatement(st.acctDetailId);
+
+  const liq = liquid(), d = debt(), av = avail(), sav = savings(), nw = netW();
+  const isLiq = st.heroMode === 'liquid';
+
+  return `
+  <div>
+    <!-- Frameless Wealth Hero with Underlined Mode Switcher -->
+    <section class="px-5 pt-1 pb-4">
+      <div class="flex items-center gap-5 mb-2" role="tablist">
+        <button role="tab" aria-selected="${isLiq}" onclick="st.heroMode='liquid';render();" class="mode-tab" style="font-size:12px;font-weight:${isLiq ? 700 : 500};color:${isLiq ? 'var(--b-text)' : 'var(--b-text3)'};border-bottom-color:${isLiq ? 'var(--b-ink)' : 'transparent'};">Likidite</button>
+        <button role="tab" aria-selected="${!isLiq}" onclick="st.heroMode='net';render();" class="mode-tab" style="font-size:12px;font-weight:${!isLiq ? 700 : 500};color:${!isLiq ? 'var(--b-text)' : 'var(--b-text3)'};border-bottom-color:${!isLiq ? 'var(--b-ink)' : 'transparent'};">Net Değer</button>
+      </div>
+      ${renderHeroNumber(isLiq ? liq : nw, 42, 'var(--b-text)')}
+      <div class="mt-2 tabular text-xs" style="color:var(--b-text2);">
+        ${isLiq ? `Borç ${fmt(-d)} · Kullanılabilir limit ${fmt(av)}` : `Varlık ${fmt(liq + sav)} · Borç ${fmt(-d)}`}
+      </div>
+    </section>
+
+    ${renderLowBalanceBand()}
+
+    <!-- Sapma | Eşitle Row -->
+    <button onclick="openReconcile('anchor')" class="press-row px-5 min-h-[48px] rule-top rule-bot flex items-center justify-between text-xs mt-2">
+      <span class="font-semibold">Sapma <span class="tabular ml-1" style="color:${st.drift === 0 ? 'var(--b-pos)' : 'var(--b-caut)'};">${st.drift === 0 ? 'Güncel ✓' : fmt(st.drift, { signed: true })}</span></span>
+      <span class="font-semibold inline-flex items-center gap-1" style="color:var(--b-text2);">Eşitle ${ic('chevR', 14)}</span>
+    </button>
+
+    <!-- Fixed 2-Tab Rail (Zero Clipping on 360dp!) -->
+    <div class="px-5 flex items-center gap-6 rule-bot mt-2" role="tablist">
+      <button role="tab" aria-selected="${st.walletTab === 'accounts'}" onclick="st.walletTab='accounts';render();" class="rail-tab" style="color:${st.walletTab === 'accounts' ? 'var(--b-text)' : 'var(--b-text3)'};border-bottom-color:${st.walletTab === 'accounts' ? 'var(--b-ink)' : 'transparent'};">Hesaplar</button>
+      <button role="tab" aria-selected="${st.walletTab === 'savings'}" onclick="st.walletTab='savings';render();" class="rail-tab" style="color:${st.walletTab === 'savings' ? 'var(--b-text)' : 'var(--b-text3)'};border-bottom-color:${st.walletTab === 'savings' ? 'var(--b-ink)' : 'transparent'};">Birikim</button>
+    </div>
+
+    ${st.walletTab === 'accounts' ? renderAccountsList() : renderSavingsView()}
+  </div>`;
+}
+
+function renderAccountsList() {
+  const bankCash = st.cards.filter(c => c.kind !== 'credit');
+  const creditCards = st.cards.filter(c => c.kind === 'credit');
+  return `
+  <div class="mt-6">
+    <div class="px-5 pb-2 overline">${'Banka & Nakit'.toLocaleUpperCase('tr-TR')}</div>
+    <div class="rule-top">
+      ${bankCash.map((c, i) => `
+        ${i > 0 ? '<div class="inset-rule"></div>' : ''}
+        <button onclick="st.acctDetailId='${c.id}';render();" class="ledger-row">
+          <div class="flex items-center gap-3 min-w-0">
+            <span style="color:var(--b-text3);">${ic('wallet', 16)}</span>
+            <span class="font-semibold truncate" style="font-size:15px;">${escHtml(c.name)}</span>
+          </div>
+          <span class="tabular font-bold inline-flex items-center gap-1 shrink-0" style="font-size:15px;">${fmt(c.balance)} ${ic('chevR', 14)}</span>
+        </button>`).join('')}
+    </div>
+  </div>
+
+  <div class="mt-8">
+    <div class="px-5 pb-2 overline">${'Kredi Kartları'.toLocaleUpperCase('tr-TR')}</div>
+    <div class="rule-top">
+      ${creditCards.map(cc => {
+        const used = cc.limit > 0 ? Math.min(100, Math.round((cc.debt / cc.limit) * 100)) : 0;
+        return `
+        <button onclick="st.acctDetailId='${cc.id}';render();" class="press-row px-5 py-4 block rule-bot">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <span style="color:var(--b-text3);">${ic('card', 16)}</span>
+              <span class="font-semibold truncate" style="font-size:15px;">${escHtml(cc.name)}</span>
+            </div>
+            <span class="tabular font-bold inline-flex items-center gap-1 shrink-0" style="font-size:15px;color:${cc.debt > 0 ? 'var(--b-neg)' : 'var(--b-pos)'};">${cc.debt > 0 ? fmt(-cc.debt) : '0 ₺ ✓'} ${ic('chevR', 14)}</span>
+          </div>
+          <div class="mt-1 mb-3 flex items-center justify-between text-xs tabular" style="color:var(--b-text3);">
+            <span>Kesim ${cc.cut} · Son ${cc.due} · Kalan ${fmt(cc.avail)}</span>
+            <span class="font-semibold" style="color:${used >= 80 ? 'var(--b-neg)' : 'var(--b-text2)'};">${fmtPct(used)}</span>
+          </div>
+          <div class="w-full h-[4px]" style="background:var(--b-track);">
+            <div class="h-full" style="width:${st.priv ? 0 : used}%;background:${used >= 80 ? 'var(--b-neg)' : 'var(--b-ink)'};"></div>
+          </div>
+        </button>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function renderAccountStatement(id) {
+  const c = st.cards.find(x => x.id === id);
+  if (!c) { st.acctDetailId = null; return renderWallet(); }
+
+  const backBar = `
+    <div class="px-3 py-1 flex items-center justify-between rule-bot">
+      <button onclick="st.acctDetailId=null;render();" class="min-h-[44px] px-2 inline-flex items-center gap-1 text-sm font-semibold cursor-pointer" style="color:var(--b-text2);">
+        ${ic('chevL', 16)} <span>Hesaplar</span>
+      </button>
+      <button onclick="openEditAccount('${c.id}')" class="chip-btn" style="min-height:36px;">Düzenle</button>
+    </div>`;
+
+  if (c.kind === 'credit') {
+    const used = c.limit > 0 ? Math.min(100, Math.round((c.debt / c.limit) * 100)) : 0;
+    const mSum = c.installments.reduce((s, x) => s + x.monthly, 0);
+    return `
+      ${backBar}
+      <section class="wash-band px-5 py-5">
+        <div class="overline">${`${c.name} · ${c.limitMode} Limit`.toLocaleUpperCase('tr-TR')}</div>
+        <div class="mt-1">${renderHeroNumber(-c.debt, 34, c.debt > 0 ? 'var(--b-neg)' : 'var(--b-pos)')}</div>
+        <div class="mt-3 flex items-center justify-between text-xs tabular mb-2">
+          <span style="color:var(--b-text2);">Limit kullanımı</span>
+          <span class="font-bold" style="color:${used >= 80 ? 'var(--b-neg)' : 'var(--b-text)'};">${fmtPct(used)}</span>
+        </div>
+        <div class="w-full h-[4px]" style="background:var(--b-track);">
+          <div class="h-full" style="width:${st.priv ? 0 : used}%;background:${used >= 80 ? 'var(--b-neg)' : 'var(--b-ink)'};"></div>
+        </div>
+        <div class="mt-4 grid grid-cols-2 rule-top">
+          <div class="py-3 pr-3 rule-bot" style="border-right:1px solid var(--b-hairline);"><div class="text-xs" style="color:var(--b-text3);">Limit</div><div class="tabular font-bold text-sm mt-1">${fmt(c.limit)}</div></div>
+          <div class="py-3 pl-3 rule-bot"><div class="text-xs" style="color:var(--b-text3);">Kalan</div><div class="tabular font-bold text-sm mt-1">${fmt(c.avail)}</div></div>
+          <div class="py-3 pr-3" style="border-right:1px solid var(--b-hairline);"><div class="text-xs" style="color:var(--b-text3);">Kesim / Son</div><div class="tabular font-bold text-sm mt-1">${c.cut} / ${c.due}</div></div>
+          <div class="py-3 pl-3"><div class="text-xs" style="color:var(--b-text3);">Limit Modu</div><div class="font-bold text-sm mt-1">${c.limitMode}</div></div>
+        </div>
+      </section>
+
+      <div class="px-5 py-4 flex gap-3">
+        <button onclick="openNP('paycard','${c.id}')" class="ink-btn flex-1" ${c.debt <= 0 ? 'disabled' : ''}>Borç Öde</button>
+        <button onclick="openAddInstallment('${c.id}')" class="chip-btn flex-1">+ Taksit</button>
+      </div>
+
+      <div class="mt-4">
+        <div class="px-5 pb-2 flex items-baseline justify-between"><span class="overline">${`Taksitler (${c.installments.length})`.toLocaleUpperCase('tr-TR')}</span><span class="tabular text-xs font-bold">${fmt(mSum)}/ay</span></div>
+        <div class="rule-top">
+          ${c.installments.length ? c.installments.map((ins, i) => `
+            ${i > 0 ? '<div class="inset-rule"></div>' : ''}
+            <div class="ledger-row static-row">
+              <div><div class="font-semibold" style="font-size:15px;">${escHtml(ins.title)}</div><div class="tabular" style="font-size:12px;color:var(--b-text3);">${ins.cur}/${ins.tot} taksit</div></div>
+              <span class="tabular font-bold" style="font-size:15px;">${fmt(ins.monthly)}</span>
+            </div>`).join('') : `<div class="px-5 py-4 text-xs" style="color:var(--b-text3);">Aktif taksit yok.</div>`}
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <div class="px-5 pb-2 overline">${'Son Ödemeler'.toLocaleUpperCase('tr-TR')}</div>
+        <div class="rule-top">
+          ${st.creditPayments.length ? st.creditPayments.map((p, i) => `
+            ${i > 0 ? '<div class="inset-rule"></div>' : ''}
+            <div class="ledger-row static-row">
+              <div><div class="font-semibold" style="font-size:15px;">${escHtml(p.from)} → ${escHtml(p.card)}</div><div class="tabular" style="font-size:12px;color:var(--b-text3);">${p.day}</div></div>
+              <span class="tabular font-bold" style="font-size:15px;color:var(--b-pos);">${fmt(p.amount)}</span>
+            </div>`).join('') : `<div class="px-5 py-4 text-xs" style="color:var(--b-text3);">Ödeme kaydı yok.</div>`}
+        </div>
+      </div>`;
+  }
+
+  const recent = [...st.todayItems, ...st.past].filter(e => e.cardId === c.id);
+  return `
+    ${backBar}
+    <section class="px-5 py-6">
+      <div class="overline">${c.name.toLocaleUpperCase('tr-TR')}</div>
+      <div class="mt-1">${renderHeroNumber(c.balance, 34, 'var(--b-text)')}</div>
+      <div class="mt-4 flex gap-3">
+        <button onclick="openNP('transfer','${c.id}')" class="ink-btn">Transfer</button>
+        <button onclick="openNP('income','${c.id}')" class="chip-btn">+ Gelir</button>
+      </div>
+    </section>
+    <div class="px-5 pb-2 overline">${'Son İşlemler'.toLocaleUpperCase('tr-TR')}</div>
+    <div class="rule-top">
+      ${recent.length ? recent.map((e, i) => `
+        ${i > 0 ? '<div class="inset-rule"></div>' : ''}
+        <div class="ledger-row static-row">
+          <div><div class="font-semibold" style="font-size:15px;">${escHtml(e.title)}</div><div class="text-xs" style="color:var(--b-text3);">${escHtml(e.cat)} · ${e.time || '—'}</div></div>
+          <span class="tabular font-bold" style="color:var(--b-neg);">${fmt(-e.amount)}</span>
+        </div>`).join('') : `<div class="px-5 py-4 text-xs" style="color:var(--b-text3);">Bu hesapta hareket yok.</div>`}
+    </div>`;
+}
+
+function renderSavingsView() {
+  const bankOpts = st.cards.filter(c => c.kind !== 'credit');
+  const srcObj = bankOpts.find(c => c.id === st.savingsSource);
+  return `
+  <section class="px-5 py-5">
+    <div class="overline">${'Kumbara'.toLocaleUpperCase('tr-TR')}</div>
+    <div class="mt-1">${renderHeroNumber(st.piggy, 34, 'var(--b-text)')}</div>
+    <div class="mt-3 text-xs flex flex-wrap items-center gap-2" style="color:var(--b-text2);">
+      <span>Kaynak:</span>
+      ${bankOpts.map(b => `<button onclick="st.savingsSource='${b.id}';render();" class="cursor-pointer font-semibold pb-1" style="color:${st.savingsSource === b.id ? 'var(--b-text)' : 'var(--b-text3)'};border-bottom:2px solid ${st.savingsSource === b.id ? 'var(--b-ink)' : 'transparent'};">${b.short}</button>`).join('')}
+      <button onclick="st.savingsSource='ext';render();" class="cursor-pointer font-semibold pb-1" style="color:${st.savingsSource === 'ext' ? 'var(--b-caut)' : 'var(--b-text3)'};border-bottom:2px solid ${st.savingsSource === 'ext' ? 'var(--b-caut)' : 'transparent'};">Kart Dışı</button>
+    </div>
+    ${st.savingsSource === 'ext' ? `<div class="mt-2 text-xs" style="color:var(--b-caut);">Kart dışı giriş Net Değeri artırır.</div>` : `<div class="mt-2 text-xs" style="color:var(--b-text3);">${srcObj ? srcObj.short : 'Ziraat'} ile çift kayıtlı (Net Değer değişmez).</div>`}
+    <div class="mt-4 flex gap-3">
+      <button onclick="movePiggy(500)" class="ink-btn">+500 ₺</button>
+      <button onclick="movePiggy(-500)" class="chip-btn" ${st.piggy < 500 ? 'disabled' : ''}>−500 ₺</button>
+    </div>
+  </section>
+
+  <div class="mt-2">
+    <div class="px-5 pb-2 overline">${'Hedefler'.toLocaleUpperCase('tr-TR')}</div>
+    <div class="rule-top">
+      ${st.goals.map(g => {
+        const pct = g.target > 0 ? Math.min(100, Math.round((g.saved / g.target) * 100)) : 100;
+        const done = pct >= 100;
+        return `<div class="px-5 py-4 rule-bot">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-semibold truncate" style="font-size:15px;">${escHtml(g.name)}</div>
+              <div class="tabular text-xs mt-1" style="color:var(--b-text3);">${fmtP(g.saved)} / ${fmt(g.target)} · ${fmtPct(pct)} · ${escHtml(g.eta)}</div>
+            </div>
+            ${done
+              ? `<span class="text-xs font-bold shrink-0 py-2" style="color:var(--b-pos);">Tamamlandı ✓</span>`
+              : `<button onclick="topGoal('${g.id}')" class="chip-btn">+500</button>`}
+          </div>
+          <div class="mt-3 relative h-[4px]" style="background:var(--b-track);">
+            <div class="h-full" style="width:${st.priv ? 0 : pct}%;background:var(--b-pos);"></div>
+            <span class="absolute top-0 bottom-0 w-px" style="left:25%;background:var(--b-canvas);"></span>
+            <span class="absolute top-0 bottom-0 w-px" style="left:50%;background:var(--b-canvas);"></span>
+            <span class="absolute top-0 bottom-0 w-px" style="left:75%;background:var(--b-canvas);"></span>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+/* ==================== MUTATIONS (DOUBLE-ENTRY + UNDO) ==================== */
+function toggleNS() { pushHist('Harcamadım'); st.markedNS = !st.markedNS; toast(st.markedNS ? '◆ Harcamadım işaretlendi' : 'İşaret kaldırıldı'); render(); }
+function toggleDueSub() { pushHist('Spotify Duo'); st.dueSub.done = !st.dueSub.done; const s3 = st.subs.find(x => x.id === 's3'); if (s3) s3.charged = st.dueSub.done; render(); }
+function toggleRec(k, id) {
+  pushHist('Düzenli işlem');
+  const x = (k === 's' ? st.subs : st.incomes).find(i => i.id === id);
+  if (!x) return;
+  if (k === 's') { x.charged = !x.charged; if (x.id === 's3') st.dueSub.done = x.charged; toast(x.charged ? `${x.name} çekildi` : 'İşaret geri alındı'); }
+  else { x.confirmed = !x.confirmed; toast(x.confirmed ? `${x.name} yattı` : 'İşaret geri alındı'); }
+  render();
+}
+function resumeSub(id) {
+  const s = st.subs.find(x => x.id === id);
+  if (!s) return;
+  pushHist(`${s.name} sürdürüldü`);
+  s.active = true;
+  s.dur = 'Süresiz';
+  toast(`${s.name} sürdürüldü`);
+  render();
+}
+function movePiggy(delta) {
+  if (delta > 0) {
+    if (st.savingsSource !== 'ext') {
+      const src = st.cards.find(c => c.id === st.savingsSource && c.kind !== 'credit');
+      if (!src || src.balance < delta) { toast('Kaynak bakiyesi yetersiz'); return; }
+      pushHist('Kumbara +500 ₺');
+      src.balance -= delta;
+      st.piggy += delta;
+      toast(`${src.short} → Kumbara +500 ₺`);
+    } else {
+      pushHist('Kumbara +500 ₺ (Dış)');
+      st.piggy += delta;
+      toast('Kumbara +500 ₺');
+    }
+  } else {
+    if (st.piggy < Math.abs(delta)) return;
+    pushHist('Kumbara −500 ₺');
+    st.piggy += delta;
+    if (st.savingsSource !== 'ext') {
+      const src = st.cards.find(c => c.id === st.savingsSource && c.kind !== 'credit');
+      if (src) src.balance += Math.abs(delta);
+    }
+    toast('Kumbara −500 ₺');
+  }
+  render();
+}
+function topGoal(id) {
+  const g = st.goals.find(x => x.id === id);
+  if (!g || g.saved >= g.target) return;
+  const step = Math.min(500, g.target - g.saved);
+  if (st.savingsSource !== 'ext') {
+    const src = st.cards.find(c => c.id === st.savingsSource && c.kind !== 'credit');
+    if (!src || src.balance < step) { toast('Kaynak bakiyesi yetersiz'); return; }
+    pushHist(`${g.name} +${step} ₺`);
+    src.balance -= step;
+    g.saved += step;
+    toast(`${src.short} → ${g.name} +${step} ₺`);
+  } else {
+    pushHist(`${g.name} +${step} ₺`);
+    g.saved += step;
+    toast(`${g.name} +${step} ₺`);
+  }
+  render();
+}
+function delExp(id, src) {
+  const arr = src === 'today' ? st.todayItems : st.past;
+  const e = arr.find(x => x.id === id);
+  if (!e) return;
+  pushHist(`${e.title} silindi`);
+  if (src === 'today') {
+    st.todayItems = st.todayItems.filter(x => x.id !== id);
+    const c = st.cards.find(x => x.id === e.cardId);
+    if (c && e.card !== 'Kart Dışı') {
+      if (c.kind === 'credit') { c.debt = Math.max(0, c.debt - e.amount); c.avail += e.amount; }
+      else c.balance += e.amount;
+    }
+    syncToday();
+  } else {
+    st.past = st.past.filter(x => x.id !== id);
+  }
+  closeB2Sheet('b2-sheet');
+  toast(`${e.title} silindi`);
+  render();
+}
+function syncToday() {
+  const sp = st.todayItems.reduce((s, e) => s + e.amount, 0);
+  const a = st.s14.find(x => x.d === TODAY), b = st.sMonth.find(x => x.d === TODAY);
+  if (a) { a.val = sp; a.ns = sp === 0; }
+  if (b) { b.val = sp; b.ns = sp === 0; }
+}
+
+/* ==================== FRAMELESS 5-BAND QUICK NUMPAD SHEET ==================== */
+function openNP(mode = 'expense', cardId = null, presetDay = TODAY) {
+  closeFabPop();
+  const safeDay = Math.min(TODAY, Math.max(13, presetDay || TODAY));
+  const defaultSrc = mode === 'paycard' ? 'c1' : (cardId || 'c1');
+  const defaultDst = mode === 'paycard' ? (cardId && cardId === 'c2' ? 'c2' : 'c2') : (defaultSrc === 'c3' ? 'c1' : 'c3');
+  np = { mode, raw: '', cardId: defaultSrc, toCardId: defaultDst, ext: false, deductPast: false, cat: 'Yemek', day: safeDay, note: '', incName: '', incRec: false, incMo: '12', panel: null };
+  if (mode === 'income') {
+    const picked = st.cards.find(c => c.id === np.cardId);
+    if (!picked || picked.kind === 'credit') np.cardId = 'c1';
+  }
+  drawNP();
+  document.getElementById('b2-numpad').classList.add('open');
+}
+function switchNpMode(m) {
+  np.mode = m;
+  np.panel = null;
+  if (m === 'income' || m === 'transfer' || m === 'paycard') {
+    const c = st.cards.find(x => x.id === np.cardId);
+    if (!c || c.kind === 'credit') np.cardId = 'c1';
+    if (m === 'paycard') np.toCardId = 'c2';
+    else if (m === 'transfer') np.toCardId = np.cardId === 'c3' ? 'c1' : 'c3';
+  }
+  drawNP();
+}
+function npK(k) {
+  if (k === 'del') np.raw = np.raw.slice(0, -1);
+  else if (k === ',') { if (!np.raw.includes(',')) np.raw = (np.raw || '0') + ','; }
+  else {
+    const [, d] = np.raw.split(',');
+    if (d !== undefined && d.length >= 2) return;
+    if (np.raw.replace(',', '').length >= 9) return;
+    np.raw = np.raw === '0' ? k : np.raw + k;
+  }
+  drawNP();
+}
+function getNpValidation(amt, src, dst) {
+  if (amt <= 0) return null;
+  if (np.mode === 'paycard') {
+    if (!dst || dst.kind !== 'credit') return { msg: 'Hedef kredi kartı seçin', fix: null };
+    if (amt > dst.debt) return { msg: `Kart borcundan fazla (${fmt(dst.debt)})`, fix: dst.debt };
+    if (amt > src.balance) return { msg: `${src.short} bakiyesi yetersiz (${fmt(src.balance)})`, fix: src.balance };
+  } else if (np.mode === 'transfer') {
+    if (src.id === dst.id) return { msg: 'Farklı hesap seçin', fix: null };
+    if (amt > src.balance) return { msg: `${src.short} bakiyesi yetersiz (${fmt(src.balance)})`, fix: src.balance };
+  } else if (np.mode === 'expense' && !np.ext && (np.day === TODAY || np.deductPast)) {
+    if (src.kind === 'credit' && amt > src.avail) return { msg: `Kalan limit yetersiz (${fmt(src.avail)})`, fix: src.avail };
+    if (src.kind !== 'credit' && amt > src.balance) return { msg: `${src.short} bakiyesi yetersiz (${fmt(src.balance)})`, fix: src.balance };
+  }
+  return null;
+}
+
+function drawNP() {
+  const amt = parseR(np.raw), txt = fmtRaw(np.raw);
+  const fSize = txt.length > 9 ? 32 : txt.length > 6 ? 40 : 52;
+  const bankCash = st.cards.filter(c => c.kind !== 'credit');
+  const creditCards = st.cards.filter(c => c.kind === 'credit');
+
+  const srcList = np.mode === 'expense' ? st.cards : bankCash;
+  const src = srcList.find(c => c.id === np.cardId) || srcList[0];
+  np.cardId = src.id;
+
+  const dstList = np.mode === 'paycard' ? creditCards : bankCash.filter(c => c.id !== src.id);
+  const dst = dstList.find(c => c.id === np.toCardId) || dstList[0];
+  if (dst) np.toCardId = dst.id;
+
+  const isPast = np.day < TODAY;
+  const valErr = getNpValidation(amt, src, dst);
+  const tomDays = Math.max(1, DAYS_LEFT - 1);
+
+  let slot = '';
+  if (valErr) {
+    slot = `<div class="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold" style="color:var(--b-neg);">
+      <span>▲ ${escHtml(valErr.msg)}</span>
+      ${valErr.fix != null && valErr.fix > 0 ? `<button onclick="np.raw='${toRaw(valErr.fix)}';drawNP();" class="underline font-bold cursor-pointer">Tümünü kullan</button>` : ''}
+    </div>`;
+  } else if (amt === 0) {
+    if (np.mode === 'expense') {
+      slot = `<div class="flex flex-wrap items-center justify-center gap-2">${TPLS.map(t => `<button onclick="np.raw='${t.amount}';np.cat='${t.cat}';np.cardId='${t.cardId}';np.note='${t.note}';np.ext=false;drawNP();" class="chip-btn" style="min-height:44px;">${t.label}</button>`).join('')}</div>`;
+    } else if (np.mode === 'paycard' && dst) {
+      slot = `<div class="flex items-center justify-center gap-3 text-xs"><span class="tabular" style="color:var(--b-text2);">Borç ${fmt(dst.debt)}</span>${dst.debt > 0 ? `<button onclick="np.raw='${toRaw(Math.min(dst.debt, src.balance))}';drawNP();" class="chip-btn" style="min-height:36px;">Tamamını Öde</button>` : ''}</div>`;
+    } else {
+      slot = `<div class="h-6"></div>`;
+    }
+  } else {
+    if (np.mode === 'expense') {
+      const impact = (!np.ext && (!isPast || np.deductPast)) ? amt : 0;
+      const tomLim = Math.max(0, Math.floor((Math.max(0, liquid() - impact) - st.fixedReserve) / tomDays));
+      if (isPast) {
+        slot = `<div class="tabular text-xs font-semibold" style="color:var(--b-caut);">${np.deductPast ? `Geçmiş tarih (${np.day} Ara) · Yarından ${fmt(tomLim)}/gün` : `Geçmiş tarih (${np.day} Ara) · Bakiyeden düşmez`}</div>`;
+      } else {
+        const nr = remToday() - amt;
+        slot = `<div class="tabular text-xs font-semibold" style="color:var(--b-text2);">Bugün <span style="color:${nr < 0 ? 'var(--b-neg)' : 'var(--b-pos)'};">${fmt(nr)}</span> · Yarından ${fmt(tomLim)}/gün</div>`;
+      }
+    } else if (np.mode === 'income') {
+      slot = `<div class="tabular text-xs font-semibold" style="color:var(--b-pos);">${src.short} → ${fmt(src.balance + amt)}</div>`;
+    } else if (np.mode === 'paycard' && dst) {
+      slot = `<div class="tabular text-xs font-semibold" style="color:var(--b-pos);">${src.short} ${fmtP(src.balance - amt)} ₺ · Kalan borç ${fmt(Math.max(0, dst.debt - amt))}</div>`;
+    } else if (dst) {
+      slot = `<div class="tabular text-xs font-semibold" style="color:var(--b-text2);">${src.short} ${fmtP(src.balance - amt)} → ${dst.short} ${fmtP(dst.balance + amt)} ₺</div>`;
+    }
+  }
+
+  document.getElementById('b2-numpad-body').innerHTML = `
+    <div class="w-10 h-[4px] rounded-full mx-auto mb-3" style="background:var(--b-control);"></div>
+    <div class="flex rule-bot mb-3" role="tablist">
+      ${[{ k: 'expense', l: 'Gider' }, { k: 'income', l: 'Gelir' }, { k: 'paycard', l: 'Kart Öde' }, { k: 'transfer', l: 'Transfer' }].map(m => `<button role="tab" aria-selected="${np.mode === m.k}" onclick="switchNpMode('${m.k}')" class="flex-1 min-h-[44px] text-[12px] font-bold cursor-pointer" style="color:${np.mode === m.k ? 'var(--b-text)' : 'var(--b-text3)'};border-bottom:2px solid ${np.mode === m.k ? 'var(--b-ink)' : 'transparent'};">${m.l}</button>`).join('')}
+    </div>
+
+    <div class="text-center py-2">
+      <div class="tabular font-extrabold flex items-baseline justify-center" style="font-size:${fSize}px;line-height:${fSize + 4}px;letter-spacing:-1.4px;color:${np.mode === 'income' ? 'var(--b-pos)' : 'var(--b-text)'};"><span>${txt}</span><span style="font-size:${Math.round(fSize * 0.55)}px;margin-left:4px;color:var(--b-text2);">₺</span></div>
+      <div class="mt-2 min-h-[44px] flex items-center justify-center">${slot}</div>
+    </div>
+
+    <div class="rule-top rule-bot flex flex-wrap items-center justify-center gap-4 text-xs font-semibold px-2">
+      <button onclick="np.panel=np.panel==='card'?null:'card';drawNP();" class="min-h-[44px] cursor-pointer" style="color:${np.ext && np.mode === 'expense' ? 'var(--b-caut)' : 'var(--b-text)'};">${np.ext && np.mode === 'expense' ? 'Kart Dışı' : src.short} ▾</button>
+      ${(np.mode === 'transfer' || np.mode === 'paycard') && dst ? `<span style="color:var(--b-text3);">→</span><button onclick="np.panel=np.panel==='to'?null:'to';drawNP();" class="min-h-[44px] cursor-pointer">${dst.short} ▾</button>` : ''}
+      <button onclick="np.panel=np.panel==='date'?null:'date';drawNP();" class="min-h-[44px] cursor-pointer" style="color:${isPast ? 'var(--b-caut)' : 'var(--b-text2)'};">${np.day === TODAY ? 'Bugün' : (np.day === TODAY - 1 ? 'Dün' : `${np.day} Ara`)} ▾</button>
+      ${np.mode === 'expense' || np.mode === 'income' ? `<button onclick="np.panel=np.panel==='det'?null:'det';drawNP();" class="min-h-[44px] cursor-pointer" style="color:${np.panel === 'det' ? 'var(--b-text)' : 'var(--b-text2)'};">${np.mode === 'income' ? '+ Detay' : '+ Not'}</button>` : ''}
+    </div>
+
+    ${np.panel === 'card' ? `<div class="py-2 rule-bot flex flex-wrap justify-center gap-2 text-xs font-semibold">${srcList.map(c => `<button onclick="np.cardId='${c.id}';np.ext=false;np.panel=null;drawNP();" class="chip-btn" style="border-color:${!np.ext && np.cardId === c.id ? 'var(--b-ink)' : 'var(--b-control)'};">${c.short}</button>`).join('')}${np.mode === 'expense' ? `<button onclick="np.ext=true;np.panel=null;drawNP();" class="chip-btn" style="color:var(--b-caut);border-color:var(--b-caut);">Kart Dışı</button>` : ''}</div>` : ''}
+    ${np.panel === 'to' ? `<div class="py-2 rule-bot flex flex-wrap justify-center gap-2 text-xs font-semibold">${dstList.map(c => `<button onclick="np.toCardId='${c.id}';np.panel=null;drawNP();" class="chip-btn" style="border-color:${np.toCardId === c.id ? 'var(--b-ink)' : 'var(--b-control)'};">${c.short}</button>`).join('')}</div>` : ''}
+    ${np.panel === 'date' ? `
+      <div class="py-3 rule-bot">
+        <div class="flex justify-center gap-2 mb-2">
+          <button onclick="np.day=${TODAY};np.deductPast=false;np.panel=null;drawNP();" class="chip-btn" style="min-height:36px;">Bugün</button>
+          <button onclick="np.day=${TODAY - 1};np.panel=null;drawNP();" class="chip-btn" style="min-height:36px;">Dün (${TODAY - 1})</button>
+        </div>
+        <div class="grid grid-cols-7 gap-1">${Array.from({ length: 14 }, (_, i) => 13 + i).map(d => `<button onclick="np.day=${d};if(${d}===${TODAY})np.deductPast=false;np.panel=null;drawNP();" class="min-h-[40px] rounded-full text-xs font-bold tabular cursor-pointer" style="background:${np.day === d ? 'var(--b-ink)' : 'transparent'};color:${np.day === d ? 'var(--b-ink-fg)' : 'var(--b-text)'};">${d}</button>`).join('')}</div>
+        ${isPast && np.mode === 'expense' ? `
+          <label class="mt-3 flex items-center justify-center gap-2 text-xs font-semibold cursor-pointer" style="color:var(--b-caut);">
+            <input type="checkbox" ${np.deductPast ? 'checked' : ''} onchange="np.deductPast=this.checked;drawNP();" />
+            <span>Bakiyeden düş</span>
+          </label>` : ''}
+      </div>` : ''}
+    ${np.panel === 'det' ? `<div class="py-3 rule-bot space-y-2">${np.mode === 'income' ? `<input value="${escHtml(np.incName)}" oninput="np.incName=this.value" placeholder="Gelir adı" class="w-full min-h-[44px] bg-transparent outline-none text-sm rule-bot"/><div class="flex gap-3 text-xs font-semibold"><button onclick="np.incRec=false;drawNP();" class="chip-btn" style="min-height:36px;border-color:${!np.incRec ? 'var(--b-ink)' : 'var(--b-control)'};">Tek sefer</button><button onclick="np.incRec=true;drawNP();" class="chip-btn" style="min-height:36px;border-color:${np.incRec ? 'var(--b-ink)' : 'var(--b-control)'};">Düzenli</button></div>${np.incRec ? `<div class="text-xs flex items-center gap-2" style="color:var(--b-text2);">Süre (ay): <input value="${escHtml(np.incMo)}" oninput="np.incMo=this.value" class="w-16 min-h-[36px] bg-transparent rule-bot outline-none tabular"/></div>` : ''}` : `<input value="${escHtml(np.note)}" oninput="np.note=this.value" placeholder="Not ekle..." class="w-full min-h-[44px] bg-transparent outline-none text-sm"/>`}</div>` : ''}
+
+    ${np.mode === 'expense' ? `<div class="flex gap-4 overflow-x-auto no-scrollbar rule-bot px-1">${CATS.map(c => `<button onclick="np.cat='${c}';drawNP();" class="mode-tab shrink-0" style="font-weight:${np.cat === c ? 700 : 500};color:${np.cat === c ? 'var(--b-text)' : 'var(--b-text3)'};border-bottom-color:${np.cat === c ? 'var(--b-ink)' : 'transparent'};">${c}</button>`).join('')}</div>` : ''}
+
+    <div class="grid grid-cols-3 gap-2 mt-2">${['1','2','3','4','5','6','7','8','9',',','0','del'].map(k => `<button class="numpad-key" aria-label="${k === 'del' ? 'Sil' : k}" onclick="npK('${k}')">${k === 'del' ? ic('bs', 20) : k}</button>`).join('')}</div>
+    <button onclick="saveNP()" class="ink-btn w-full mt-3" style="height:48px;" ${amt <= 0 || valErr ? 'disabled' : ''}>${np.mode === 'expense' ? 'Kaydet' : np.mode === 'income' ? 'Ekle' : np.mode === 'paycard' ? 'Öde' : 'Transfer'}</button>`;
+}
+
+function saveNP() {
+  const amt = parseR(np.raw);
+  const bankCash = st.cards.filter(c => c.kind !== 'credit');
+  const srcList = np.mode === 'expense' ? st.cards : bankCash;
+  const src = srcList.find(c => c.id === np.cardId) || srcList[0];
+  const dstList = np.mode === 'paycard' ? st.cards.filter(c => c.kind === 'credit') : bankCash.filter(c => c.id !== src.id);
+  const dst = dstList.find(c => c.id === np.toCardId) || dstList[0];
+  if (amt <= 0 || getNpValidation(amt, src, dst)) return;
+
+  pushHist(np.mode === 'expense' ? (np.note || np.cat) : np.mode === 'income' ? (np.incName || 'Gelir') : np.mode === 'paycard' ? 'Kart Öde' : 'Transfer');
+  if (np.mode === 'expense') {
+    const deduct = !np.ext && (np.day === TODAY || np.deductPast);
+    if (deduct) {
+      if (src.kind === 'credit') { src.debt += amt; src.avail = Math.max(0, src.avail - amt); }
+      else src.balance = Math.max(0, src.balance - amt);
+    }
+    const label = np.note.trim() || np.cat;
+    if (np.day === TODAY) {
+      st.zero = false;
+      st.markedNS = false;
+      st.todayItems.unshift({ id: 't' + Date.now(), title: label, cat: np.cat, amount: amt, cardId: src.id, card: np.ext ? 'Kart Dışı' : src.short, time: 'Şimdi' });
+      syncToday();
+    } else {
+      st.past.unshift({ id: 'p' + Date.now(), day: np.day, title: label, cat: np.cat, amount: amt, cardId: src.id, card: np.ext ? 'Kart Dışı' : src.short, time: '—' });
+      const sm = st.sMonth.find(x => x.d === np.day);
+      const s4 = st.s14.find(x => x.d === np.day);
+      if (sm) { sm.val += amt; sm.ns = false; }
+      if (s4) { s4.val += amt; s4.ns = false; }
+    }
+    const ct = st.cats.find(x => x.name === np.cat);
+    if (ct) { ct.amount += amt; ct.count++; } else st.cats.push({ name: np.cat, amount: amt, mom: 0, count: 1 });
+    toast(`${label} · ${fmt(-amt)}`);
+  } else if (np.mode === 'income') {
+    src.balance += amt;
+    st.incomes.unshift({ id: 'i' + Date.now(), name: np.incName.trim() || 'Gelir', day: np.day, amount: amt, confirmed: true, dur: np.incRec ? `${np.incMo || 12} ay` : 'Tek' });
+    toast(`${src.short} · ${fmt(amt, { signed: true })}`);
+  } else if (np.mode === 'paycard' && dst) {
+    dst.debt -= amt;
+    dst.avail += amt;
+    src.balance -= amt;
+    st.creditPayments.unshift({ id: 'cp' + Date.now(), day: `${TODAY} Ara`, from: src.short, card: dst.short, amount: amt });
+    toast(`Ödendi · ${fmt(amt)}`);
+  } else if (dst) {
+    src.balance -= amt;
+    dst.balance += amt;
+    toast(`${src.short} → ${dst.short}`);
+  }
+  closeB2Sheet('b2-numpad');
+  render();
+}
+
+/* ==================== SHEETS ==================== */
+function closeB2Sheet(id) { document.getElementById(id).classList.remove('open'); }
+function openB2Sheet(html) {
+  document.getElementById('b2-sheet-body').innerHTML = `<div class="w-10 h-[4px] rounded-full mx-auto mb-4" style="background:var(--b-control);"></div>${html}`;
+  document.getElementById('b2-sheet').classList.add('open');
+}
+function openDetail(id, src) {
+  const e = (src === 'today' ? st.todayItems : st.past).find(x => x.id === id);
+  if (!e) return;
+  openB2Sheet(`
+    <div class="flex items-start justify-between gap-3 mb-4">
+      <div><div class="font-extrabold" style="font-size:20px;line-height:26px;">${escHtml(e.title)}</div><div class="text-xs mt-1" style="color:var(--b-text3);">${escHtml(e.cat)}</div></div>
+      <div class="tabular font-extrabold text-xl" style="color:var(--b-neg);">${fmt(-e.amount)}</div>
+    </div>
+    <div class="text-sm mb-5">
+      <div class="py-3 rule-top flex justify-between"><span style="color:var(--b-text2);">Hesap</span><span class="font-semibold">${escHtml(e.card)}</span></div>
+      <div class="py-3 rule-top flex justify-between"><span style="color:var(--b-text2);">Saat</span><span class="tabular font-semibold">${escHtml(e.time || '—')}</span></div>
+    </div>
+    <div class="flex gap-3">
+      <button onclick="closeB2Sheet('b2-sheet');openNP('expense','${e.cardId || 'c1'}',${src === 'today' ? TODAY : (e.day || TODAY)});" class="chip-btn flex-1">Tekrar Ekle</button>
+      <button onclick="delExp('${e.id}','${src}')" class="chip-btn flex-1" style="color:var(--b-neg);border-color:var(--b-neg);">Sil</button>
+    </div>`);
+}
+function openCat(name) {
+  const c = st.cats.find(x => x.name === name);
+  const mom = st.priv || !c || c.mom === 0 ? '' : (c.mom < 0 ? ` · ↓%${Math.abs(c.mom)}` : ` · ↑%${c.mom}`);
+  const list = [...st.todayItems, ...st.past].filter(x => x.cat === name);
+  openB2Sheet(`
+    <div class="flex items-start justify-between mb-4">
+      <div><div class="font-extrabold" style="font-size:20px;line-height:26px;">${escHtml(name)}</div><div class="tabular text-xs mt-1" style="color:var(--b-text3);">${c ? `${fmt(c.amount)} · ${c.count} işlem${mom}` : ''}</div></div>
+      <button class="hdr-btn" onclick="closeB2Sheet('b2-sheet')" aria-label="Kapat">${ic('x', 18)}</button>
+    </div>
+    ${list.length ? list.map((it, i) => `<div class="py-3 ${i > 0 ? 'rule-top' : ''} flex justify-between"><div><div class="font-semibold text-sm">${escHtml(it.title)}</div><div class="text-xs" style="color:var(--b-text3);">${escHtml(it.card)}</div></div><span class="tabular font-bold text-sm" style="color:var(--b-neg);">${fmt(-it.amount)}</span></div>`).join('') : `<div class="py-4 text-xs text-center" style="color:var(--b-text3);">Bu ay kayıt yok.</div>`}`);
+}
+function openStreaks() {
+  const lim = dailyLimit();
+  const nsCount = st.sMonth.filter(x => (x.d === TODAY && st.zero) || x.ns).length;
+  const underCount = st.sMonth.filter(x => { const v = x.d === TODAY && st.zero ? 0 : x.val; return v > 0 && v <= lim; }).length;
+  const overCount = st.sMonth.filter(x => { const v = x.d === TODAY && st.zero ? 0 : x.val; return lim > 0 && v > lim; }).length;
+  openB2Sheet(`
+    <div class="flex items-start justify-between mb-4">
+      <div><div class="font-extrabold" style="font-size:20px;line-height:26px;">Disiplin &amp; Seriler</div><div class="text-xs mt-1" style="color:var(--b-text3);">Aralık 2026 özeti</div></div>
+      <button class="hdr-btn" onclick="closeB2Sheet('b2-sheet')" aria-label="Kapat">${ic('x', 18)}</button>
+    </div>
+    <div class="grid grid-cols-3 wash-band mb-4">
+      <div class="p-3 text-center" style="border-right:1px solid var(--b-hairline);"><div class="tabular font-extrabold text-xl" style="color:var(--b-ns);">${st.priv ? '••' : nsCount}</div><div class="text-[11px] font-semibold mt-1" style="color:var(--b-text2);">Harcamasız ◆</div></div>
+      <div class="p-3 text-center" style="border-right:1px solid var(--b-hairline);"><div class="tabular font-extrabold text-xl" style="color:var(--b-pos);">${st.priv ? '••' : underCount}</div><div class="text-[11px] font-semibold mt-1" style="color:var(--b-text2);">Limit Altı ✓</div></div>
+      <div class="p-3 text-center"><div class="tabular font-extrabold text-xl" style="color:var(--b-neg);">${st.priv ? '••' : overCount}</div><div class="text-[11px] font-semibold mt-1" style="color:var(--b-text2);">Limit Üstü ▲</div></div>
+    </div>
+    <div class="py-3 rule-top flex justify-between text-sm"><span style="color:var(--b-text2);">Günlük Limit</span><span class="tabular font-bold">${fmt(lim)}</span></div>
+    <div class="py-3 rule-top flex justify-between text-sm"><span style="color:var(--b-text2);">Aylık Harcama Ortalaması</span><span class="tabular font-bold">${fmt(Math.round(st.sMonth.reduce((s, x) => s + (x.d === TODAY && st.zero ? 0 : x.val), 0) / st.sMonth.length))}</span></div>`);
+}
+function openReconcile(tab = 'budget') {
+  reconTab = tab;
+  const draw = () => {
+    openB2Sheet(`
+      <div class="flex items-start justify-between mb-2">
+        <div class="font-extrabold" style="font-size:20px;line-height:26px;">Bütçe &amp; Çapa</div>
+        <button class="hdr-btn" onclick="closeB2Sheet('b2-sheet')" aria-label="Kapat">${ic('x', 18)}</button>
+      </div>
+      <div class="flex gap-6 rule-bot mb-4" role="tablist">
+        <button role="tab" aria-selected="${reconTab === 'budget'}" onclick="openReconcile('budget')" class="rail-tab" style="color:${reconTab === 'budget' ? 'var(--b-text)' : 'var(--b-text3)'};border-bottom-color:${reconTab === 'budget' ? 'var(--b-ink)' : 'transparent'};">Bütçe</button>
+        <button role="tab" aria-selected="${reconTab === 'anchor'}" onclick="openReconcile('anchor')" class="rail-tab" style="color:${reconTab === 'anchor' ? 'var(--b-text)' : 'var(--b-text3)'};border-bottom-color:${reconTab === 'anchor' ? 'var(--b-ink)' : 'transparent'};">Çapa</button>
+      </div>
+      ${reconTab === 'budget' ? `
+        <div class="space-y-4 mb-5">
+          <div><label for="rec-fix" class="overline block mb-2">${'Sabit & Taksit Rezervi (₺)'.toLocaleUpperCase('tr-TR')}</label><input id="rec-fix" type="number" min="0" value="${st.fixedReserve}" class="w-full min-h-[44px] bg-transparent rule-bot outline-none tabular font-bold text-lg"/></div>
+          <div><label for="rec-low" class="overline block mb-2">${'Alt Limit Uyarısı (₺)'.toLocaleUpperCase('tr-TR')}</label><input id="rec-low" type="number" min="0" value="${st.lowBalanceThreshold}" class="w-full min-h-[44px] bg-transparent rule-bot outline-none tabular font-bold text-lg"/></div>
+        </div>
+        <button onclick="saveBudgetSettings()" class="ink-btn w-full">Kaydet</button>
+      ` : `
+        <div class="text-sm mb-5">
+          <div class="py-3 rule-top flex justify-between"><span style="color:var(--b-text2);">Banka &amp; Nakit</span><span class="tabular font-bold">${fmt(liquid())}</span></div>
+          <div class="py-3 rule-top flex justify-between"><span style="color:var(--b-text2);">Kredi Borcu</span><span class="tabular font-bold" style="color:var(--b-neg);">${fmt(debt())}</span></div>
+          <div class="py-3 rule-top flex justify-between"><span style="color:var(--b-text2);">Sapma</span><span class="tabular font-bold" style="color:${st.drift === 0 ? 'var(--b-pos)' : 'var(--b-caut)'};">${st.drift === 0 ? 'Güncel ✓' : fmt(st.drift, { signed: true })}</span></div>
+        </div>
+        <button onclick="applyAnchor()" class="ink-btn w-full">Bakiyeyi Eşitle</button>
+      `}`);
+  };
+  draw();
+}
+function saveBudgetSettings() {
+  const f = Math.max(0, parseInt(document.getElementById('rec-fix').value, 10) || 0);
+  const l = Math.max(0, parseInt(document.getElementById('rec-low').value, 10) || 0);
+  pushHist('Bütçe ayarları');
+  st.fixedReserve = f;
+  st.lowBalanceThreshold = l;
+  closeB2Sheet('b2-sheet');
+  toast('Bütçe ayarları güncellendi');
+  render();
+}
+function applyAnchor() {
+  pushHist('Bakiye eşitlendi');
+  const z = st.cards.find(c => c.id === 'c1');
+  if (z && st.drift !== 0) z.balance = Math.max(0, z.balance + st.drift);
+  st.drift = 0;
+  st.logs.unshift({ day: TODAY, total: liquid(), debt: debt() });
+  closeB2Sheet('b2-sheet');
+  toast('Bakiye eşitlendi');
+  render();
+}
+function openEditAccount(id) {
+  const c = st.cards.find(x => x.id === id);
+  if (!c) return;
+  openB2Sheet(`
+    <div class="flex items-start justify-between mb-4">
+      <div class="font-extrabold" style="font-size:20px;">${escHtml(c.name)} Düzenle</div>
+      <button class="hdr-btn" onclick="closeB2Sheet('b2-sheet')" aria-label="Kapat">${ic('x', 18)}</button>
+    </div>
+    ${c.kind === 'credit' ? `
+      <div class="space-y-4 mb-5">
+        <div><label for="ea-lim" class="overline block mb-2">${'Limit (₺)'.toLocaleUpperCase('tr-TR')}</label><input id="ea-lim" type="number" min="0" value="${c.limit}" class="w-full min-h-[44px] bg-transparent rule-bot outline-none tabular font-bold text-lg"/></div>
+        <div><label for="ea-dbt" class="overline block mb-2">${'Borç (₺)'.toLocaleUpperCase('tr-TR')}</label><input id="ea-dbt" type="number" min="0" value="${c.debt}" class="w-full min-h-[44px] bg-transparent rule-bot outline-none tabular font-bold text-lg"/></div>
+      </div>
+    ` : `
+      <div class="mb-5"><label for="ea-bal" class="overline block mb-2">${'Bakiye (₺)'.toLocaleUpperCase('tr-TR')}</label><input id="ea-bal" type="number" min="0" value="${c.balance}" class="w-full min-h-[44px] bg-transparent rule-bot outline-none tabular font-bold text-lg"/></div>
+    `}
+    <button onclick="saveEditAccount('${c.id}')" class="ink-btn w-full">Kaydet</button>`);
+}
+function saveEditAccount(id) {
+  const c = st.cards.find(x => x.id === id);
+  if (!c) return;
+  pushHist(`${c.short} güncellendi`);
+  if (c.kind === 'credit') {
+    c.limit = Math.max(0, parseInt(document.getElementById('ea-lim').value, 10) || 0);
+    c.debt = Math.max(0, parseInt(document.getElementById('ea-dbt').value, 10) || 0);
+    c.avail = Math.max(0, c.limit - c.debt);
+  } else {
+    c.balance = Math.max(0, parseInt(document.getElementById('ea-bal').value, 10) || 0);
+  }
+  closeB2Sheet('b2-sheet');
+  toast(`${c.short} güncellendi`);
+  render();
+}
+function openAddInstallment(id) {
+  openB2Sheet(`
+    <div class="flex items-start justify-between mb-4">
+      <div class="font-extrabold" style="font-size:20px;">Yeni Taksit</div>
+      <button class="hdr-btn" onclick="closeB2Sheet('b2-sheet')" aria-label="Kapat">${ic('x', 18)}</button>
+    </div>
+    <div class="space-y-4 mb-5">
+      <div><label for="ai-t" class="overline block mb-2">${'Açıklama'.toLocaleUpperCase('tr-TR')}</label><input id="ai-t" placeholder="Örn. Kulaklık" class="w-full min-h-[44px] bg-transparent rule-bot outline-none text-sm"/></div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label for="ai-m" class="overline block mb-2">${'Aylık (₺)'.toLocaleUpperCase('tr-TR')}</label><input id="ai-m" type="number" min="1" value="500" class="w-full min-h-[44px] bg-transparent rule-bot outline-none tabular font-bold"/></div>
+        <div><label for="ai-n" class="overline block mb-2">${'Ay Sayısı'.toLocaleUpperCase('tr-TR')}</label><input id="ai-n" type="number" min="1" max="36" value="6" class="w-full min-h-[44px] bg-transparent rule-bot outline-none tabular font-bold"/></div>
+      </div>
+    </div>
+    <button onclick="saveAddInstallment('${id}')" class="ink-btn w-full">Taksit Ekle</button>`);
+}
+function saveAddInstallment(id) {
+  const cc = st.cards.find(x => x.id === id && x.kind === 'credit');
+  if (!cc) return;
+  const title = (document.getElementById('ai-t').value || '').trim() || 'Taksitli Alışveriş';
+  const monthly = Math.max(1, parseInt(document.getElementById('ai-m').value, 10) || 500);
+  const tot = Math.min(36, Math.max(1, parseInt(document.getElementById('ai-n').value, 10) || 6));
+  pushHist(`${title} taksit`);
+  cc.installments.unshift({ id: 'ins' + Date.now(), title, cur: 1, tot, monthly });
+  closeB2Sheet('b2-sheet');
+  toast(`${title} eklendi`);
+  render();
+}
+function openHist() {
+  openB2Sheet(`
+    <div class="flex items-start justify-between mb-3">
+      <div class="font-extrabold" style="font-size:20px;">Geçmiş</div>
+      <button class="hdr-btn" onclick="closeB2Sheet('b2-sheet')" aria-label="Kapat">${ic('x', 18)}</button>
+    </div>
+    ${st.history.length ? st.history.map((h, i) => `<div class="py-3 ${i > 0 ? 'rule-top' : ''} flex justify-between items-center gap-2"><span class="text-sm font-semibold truncate">${escHtml(h.label)}</span>${i === 0 ? `<button onclick="undoB2();closeB2Sheet('b2-sheet');" class="chip-btn" style="min-height:36px;">Geri Al</button>` : ''}</div>`).join('') : `<div class="py-6 text-xs text-center" style="color:var(--b-text3);">Henüz işlem yok.</div>`}`);
+}
+function openSet() {
+  openB2Sheet(`
+    <div class="flex items-start justify-between mb-2">
+      <div class="font-extrabold" style="font-size:20px;">Ayarlar</div>
+      <button class="hdr-btn" onclick="closeB2Sheet('b2-sheet')" aria-label="Kapat">${ic('x', 18)}</button>
+    </div>
+    <div class="text-sm">
+      <div class="py-3 rule-top flex items-center justify-between"><span style="color:var(--b-text2);">Görünüm</span><div class="flex gap-3 text-xs font-bold"><button onclick="setB2Theme('light');openSet();" class="cursor-pointer min-h-[36px]" style="text-decoration:${st.theme === 'light' ? 'underline' : 'none'};">Kağıt</button><button onclick="setB2Theme('dark');openSet();" class="cursor-pointer min-h-[36px]" style="text-decoration:${st.theme === 'dark' ? 'underline' : 'none'};">Kömür</button></div></div>
+      <button onclick="openReconcile('budget')" class="press-row py-3 rule-top flex justify-between items-center min-h-[44px]"><span style="color:var(--b-text2);">Sabit Rezerv &amp; Alt Limit</span><span class="tabular font-bold inline-flex items-center gap-1">${fmt(st.lowBalanceThreshold)} ${ic('chevR', 14)}</span></button>
+      <div class="py-3 rule-top flex justify-between"><span style="color:var(--b-text2);">Maaş Günü</span><span class="tabular font-bold">${st.salaryDay}. gün</span></div>
+      <button onclick="openHist()" class="press-row py-3 rule-top flex justify-between items-center min-h-[44px]"><span style="color:var(--b-text2);">Geçmiş (${st.history.length})</span><span style="color:var(--b-text3);">${ic('chevR', 14)}</span></button>
+      <button onclick="closeB2Sheet('b2-sheet');toggleOnboarding();" class="press-row py-3 rule-top flex justify-between items-center min-h-[44px]"><span style="color:var(--b-text2);">İlk Kurulumu Önizle</span><span style="color:var(--b-text3);">${ic('chevR', 14)}</span></button>
+    </div>`);
+}
+
+/* ==================== HORIZON LIVE SCRUB + STICKY TAP + KEYBOARD ==================== */
+function updateHorizonHero(pt, lim) {
+  const num = document.getElementById('b2-hero-num');
+  const eye = document.getElementById('b2-hero-eyebrow');
+  if (!num || !eye || !pt) return;
+  if (st.chartMode === 'pace') {
+    const pDiff = pt.ideal - pt.cum;
+    eye.textContent = `${pt.d} ARA · ${st.priv ? 'KÜMÜLATİF' : (pDiff < 0 ? 'TEMPO GERİDE ▲' : 'KÜMÜLATİF TEMPO')}`;
+    eye.style.color = (!st.priv && pDiff < 0) ? 'var(--b-neg)' : 'var(--b-text3)';
+    num.innerHTML = renderHeroNumber(pt.cum, 44, (!st.priv && pDiff < 0) ? 'var(--b-neg)' : 'var(--b-text)');
+  } else {
+    const over = lim > 0 && pt.val > lim;
+    eye.textContent = `${pt.d} ARA · ${st.priv ? 'GÜNLÜK' : (pt.ns ? 'HARCAMASIZ ◆' : (over ? 'AŞIM ▲' : 'HARCAMA'))}`;
+    eye.style.color = st.priv ? 'var(--b-text3)' : (pt.ns ? 'var(--b-ns)' : (over ? 'var(--b-neg)' : 'var(--b-text3)'));
+    num.innerHTML = renderHeroNumber(pt.ns ? 0 : -pt.val, 44, st.priv ? 'var(--b-text)' : (pt.ns ? 'var(--b-ns)' : (over ? 'var(--b-neg)' : 'var(--b-text)')));
+  }
+}
+
+function bindHorizon() {
+  const el = document.getElementById('b2-horizon');
+  if (!el) return;
+  let dragging = false, moved = false, startX = 0;
+  const series = st.chartRange === '14d' ? st.s14 : st.sMonth;
+  const lim = dailyLimit();
+  const pts = getPaceSeries(series);
+
+  const pickIdx = clientX => {
+    const r = el.getBoundingClientRect();
+    const frac = Math.max(0, Math.min(1, (clientX - r.left) / Math.max(1, r.width)));
+    return Math.min(pts.length - 1, Math.round(frac * (pts.length - 1)));
+  };
+
+  el.onpointerdown = e => {
+    dragging = true;
+    moved = false;
+    startX = e.clientX;
+    if (st.chartMode === 'pace') {
+      const pt = pts[pickIdx(e.clientX)];
+      st.scrubDay = pt.d;
+      updateHorizonHero(pt, lim);
+      el.innerHTML = renderHorizonSVG(pts, lim);
+    }
+  };
+  el.onpointermove = e => {
+    if (!dragging) return;
+    if (Math.abs(e.clientX - startX) > 4) moved = true;
+    const pt = pts[pickIdx(e.clientX)];
+    if (pt && st.scrubDay !== pt.d) {
+      st.scrubDay = pt.d;
+      updateHorizonHero(pt, lim);
+      el.innerHTML = renderHorizonSVG(pts, lim);
+    }
+  };
+  el.onpointerup = e => {
+    if (!dragging) return;
+    dragging = false;
+    if (st.chartMode === 'daily' && !moved) {
+      const pt = pts[pickIdx(e.clientX)];
+      st.pinnedDay = st.pinnedDay === pt.d ? null : pt.d;
+      st.scrubDay = null;
+      render();
+      return;
+    }
+    st.scrubDay = null;
+    render();
+  };
+  el.onpointerleave = () => {
+    if (dragging) {
+      dragging = false;
+      st.scrubDay = null;
+      render();
+    }
+  };
+  el.onkeydown = e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      const cur = st.pinnedDay || pts[pts.length - 1].d;
+      const idx = pts.findIndex(x => x.d === cur);
+      const next = Math.max(0, Math.min(pts.length - 1, idx + (e.key === 'ArrowRight' ? 1 : -1)));
+      st.pinnedDay = pts[next].d;
+      render();
+    } else if (e.key === 'Escape') {
+      st.pinnedDay = null;
+      st.scrubDay = null;
+      render();
+    }
+  };
+}
+
+(function initFabAndKeys() {
+  const f = document.getElementById('b2-fab');
+  f.addEventListener('pointerdown', () => { didHold = false; holdT = setTimeout(() => { didHold = true; toggleFabPop(); }, 420); });
+  f.addEventListener('pointerup', () => clearTimeout(holdT));
+  f.addEventListener('pointerleave', () => clearTimeout(holdT));
+  f.addEventListener('click', e => {
+    e.preventDefault();
+    if (didHold) { didHold = false; return; }
+    if (fabPopOpen) { closeFabPop(); return; }
+    openNP('expense');
+  });
+  f.addEventListener('contextmenu', e => { e.preventDefault(); toggleFabPop(); });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeFabPop();
+      closeB2Sheet('b2-numpad');
+      closeB2Sheet('b2-sheet');
+    }
+  });
+})();
+
+function render() {
+  renderChrome();
+  const s = document.getElementById('b2-scroll');
+  if (st.onboarding) s.innerHTML = renderOnboarding();
+  else s.innerHTML = st.tab === 'today' ? renderToday() : st.tab === 'flow' ? renderFlow() : renderWallet();
+  bindHorizon();
+}
+
+document.getElementById('b2-priv').innerHTML = `${ic('eye', 14)}<span>Görünür</span>`;
+setB2Theme('light');
+</script>
+</body>
+</html>
